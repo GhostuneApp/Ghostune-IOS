@@ -1,0 +1,37 @@
+{
+  "name": "Ghostune",
+  "identifier": "com.perso.tiktokplayer.source",
+  "subtitle": "Tes sons TikTok, rangés comme ta musique.",
+  "description": "La source officielle de Ghostune : l'app qui garde les sons de tes collections TikTok sur ton iPhone, hors ligne.",
+  "iconURL": "https://raw.githubusercontent.com/GhostuneApp/Ghostune-IOS/main/icon.png",
+  "tintColor": "#B38BFF",
+  "apps": [
+    {
+      "name": "Ghostune",
+      "bundleIdentifier": "com.perso.tiktokplayer",
+      "developerName": "Ghostune",
+      "subtitle": "Tes sons TikTok, rangés comme ta musique.",
+      "localizedDescription": "Ghostune récupère les sons de tes collections TikTok publiques et les garde sur ton iPhone, pour les écouter comme une bibliothèque musicale.\n\n• Hors ligne, sans compte, sans serveur : tout se passe sur le téléphone.\n• Ajoute une collection en un geste : dans TikTok, Partager → Ghostune.\n• Lecture en arrière-plan et écran verrouillé, AirPlay, aléatoire, répétition, file d'attente, minuteur de sommeil.\n• Fondu enchaîné, volume égalisé entre les sons, égaliseur 10 bandes.\n• Fond vidéo dans le lecteur.\n• Tes collections se mettent à jour toutes seules.",
+      "iconURL": "https://raw.githubusercontent.com/GhostuneApp/Ghostune-IOS/main/icon.png",
+      "tintColor": "#B38BFF",
+      "category": "entertainment",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-02",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://raw.githubusercontent.com/GhostuneApp/Ghostune-IOS/main/Ghostune.ipa",
+          "size": 26918150,
+          "minOSVersion": "18.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": ["com.apple.security.application-groups"],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
