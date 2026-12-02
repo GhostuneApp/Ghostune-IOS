@@ -1,0 +1,651 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1920AA99B6D4768E6EFD65FB /* app in Resources */ = {isa = PBXBuildFile; fileRef = 15EF2E472232A85A95061521 /* app */; };
+		33F91D1855BD700901511AAD /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1706651E7B381D4CC127225B /* PlayerViews.swift */; };
+		34E9E81D8EE14F55C8F09966 /* EditListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F96E74D7C55F96FAFC687AF /* EditListView.swift */; };
+		4209B37D7C41D011985B5813 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936FDD808A49ECC5770664D4 /* Haptics.swift */; };
+		44FA4F174C31AF86F223DC90 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1F37E3C95D45FC909ABC34AB /* Python.xcframework */; };
+		50D414A2BCE04039F4D70181 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3145B0DAC2254DA94D3AA24B /* CollectionView.swift */; };
+		51C1D35EE7069B614BC2CBCA /* GhostuneShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A4DBF291217B3B5D682289DC /* GhostuneShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		62367B29E1E50CC797317974 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C73D4EF6DB305E15F27185F /* Assets.xcassets */; };
+		63C4932F78571CD10BAE07AD /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC216B65B3482983AEE9EBEE /* SharedInbox.swift */; };
+		731A3EF826CBC7BCE43F3EEB /* Equalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B687999C721C409EEFFD4334 /* Equalizer.swift */; };
+		73E3311EE63F1EB3E1D4B297 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0B1B1EB55E1255A37FF38693 /* PrivacyInfo.xcprivacy */; };
+		7751585DA3A22C53BC85197B /* LibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E37F025E1E75F06281E713D /* LibraryManager.swift */; };
+		7C445834159DED050C02ED8C /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9706E83A7CE5EF53BC293857 /* AudioPlayer.swift */; };
+		7F2740427E0182579B217142 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015ADA5A7298ECE5EA68D86F /* SettingsView.swift */; };
+		805DFE00DAFD0312163B7BE3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DE254D1D6A4F3C298DD82E6 /* HomeView.swift */; };
+		8829E55CA8EB55ECE05E00E8 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAC1B996358EFF3BD16EB7F3 /* LibraryView.swift */; };
+		911A5807157BDBC657A5348E /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC216B65B3482983AEE9EBEE /* SharedInbox.swift */; };
+		98E073C8D5BC1562B796ACF1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B052DB467F44C90D2D63BC4 /* OnboardingView.swift */; };
+		A5F555C8D4BF6DE16D0A37BD /* YTDLP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F2D3F65BDE96B979A9B17C /* YTDLP.swift */; };
+		B2B0BF2A1CEE33397B0449C2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4989EBF2663AE4A3178B016 /* Models.swift */; };
+		B9F0D577B3385355470A9F39 /* Python.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1F37E3C95D45FC909ABC34AB /* Python.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		CC5A49A75EA87E775F007496 /* app_packages in Resources */ = {isa = PBXBuildFile; fileRef = 7D1F977BE8037138EFD5D4C6 /* app_packages */; };
+		CCF170F4C61B6D8F1DAF61FD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 85BEFEE0B054B6D6F9CD06FB /* PrivacyInfo.xcprivacy */; };
+		D4B2F5930B236BBE7C7211AE /* TikTokPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF5E4A843490CFB80362A275 /* TikTokPlayerApp.swift */; };
+		D54FF0708DFAAEFE90A96161 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F14AEA9E2B2A97D8E6C7B24 /* ShareViewController.swift */; };
+		F226370F6FA2B138E3FF22B6 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B688AEAB884E2D8273B3263D /* Components.swift */; };
+		F4036CCC6BB1C96763EB22F4 /* PythonBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 673E0C08763F2A6C7FC6F645 /* PythonBridge.m */; };
+		F4398A49782342A45F347A8D /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5715557351DE5987DC0748D6 /* SearchView.swift */; };
+		F89ACFDE48793945DB87140D /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 471C0095B949A957B62ECF0E /* RootView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2B0B6CAF178322CB1F465666 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4C43AC6D02B8166E2E4B9E86 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BB561E4EB3FA1347E805A834;
+			remoteInfo = GhostuneShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		77A8871339D7EBB536C1E78C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				51C1D35EE7069B614BC2CBCA /* GhostuneShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C37C6194B59529087FFDA84E /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				B9F0D577B3385355470A9F39 /* Python.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		015ADA5A7298ECE5EA68D86F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		0B1B1EB55E1255A37FF38693 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0F14AEA9E2B2A97D8E6C7B24 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		14C1DB52AFEF163BBA4AA629 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		15EF2E472232A85A95061521 /* app */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app; path = Python/app; sourceTree = SOURCE_ROOT; };
+		1706651E7B381D4CC127225B /* PlayerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViews.swift; sourceTree = "<group>"; };
+		19BFF1388679E9788DC14943 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1F37E3C95D45FC909ABC34AB /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Python.xcframework; path = Vendor/python/Python.xcframework; sourceTree = "<group>"; };
+		265E93DCD7AD4A8A581F3A52 /* PythonBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PythonBridge.h; sourceTree = "<group>"; };
+		3145B0DAC2254DA94D3AA24B /* CollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionView.swift; sourceTree = "<group>"; };
+		35CAE2D31AC6D8FA17B8188E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		471C0095B949A957B62ECF0E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4C73D4EF6DB305E15F27185F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4CA0DBFA43C21FACFFD63D40 /* TikTokPlayer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TikTokPlayer.entitlements; sourceTree = "<group>"; };
+		5715557351DE5987DC0748D6 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		673E0C08763F2A6C7FC6F645 /* PythonBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PythonBridge.m; sourceTree = "<group>"; };
+		6DE254D1D6A4F3C298DD82E6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		6E37F025E1E75F06281E713D /* LibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryManager.swift; sourceTree = "<group>"; };
+		7D1F977BE8037138EFD5D4C6 /* app_packages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = app_packages; path = Python/app_packages; sourceTree = SOURCE_ROOT; };
+		85BEFEE0B054B6D6F9CD06FB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		88F2D3F65BDE96B979A9B17C /* YTDLP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLP.swift; sourceTree = "<group>"; };
+		8B052DB467F44C90D2D63BC4 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		8F96E74D7C55F96FAFC687AF /* EditListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditListView.swift; sourceTree = "<group>"; };
+		936FDD808A49ECC5770664D4 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		9706E83A7CE5EF53BC293857 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		9B31E451895D9C7C59AEC1FD /* TikTokPlayer-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TikTokPlayer-Bridging-Header.h"; sourceTree = "<group>"; };
+		A4989EBF2663AE4A3178B016 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A4DBF291217B3B5D682289DC /* GhostuneShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GhostuneShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC216B65B3482983AEE9EBEE /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
+		B687999C721C409EEFFD4334 /* Equalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Equalizer.swift; sourceTree = "<group>"; };
+		B688AEAB884E2D8273B3263D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		DCEDBCE573A5F3DB72B70992 /* TikTokPlayer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TikTokPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF5E4A843490CFB80362A275 /* TikTokPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TikTokPlayerApp.swift; sourceTree = "<group>"; };
+		EAC1B996358EFF3BD16EB7F3 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		18978DB2AD505E647E44ED05 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44FA4F174C31AF86F223DC90 /* Python.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01B2689F1C3DE0DC932CBCAE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4C73D4EF6DB305E15F27185F /* Assets.xcassets */,
+				35CAE2D31AC6D8FA17B8188E /* Info.plist */,
+				0B1B1EB55E1255A37FF38693 /* PrivacyInfo.xcprivacy */,
+				4CA0DBFA43C21FACFFD63D40 /* TikTokPlayer.entitlements */,
+				DF5E4A843490CFB80362A275 /* TikTokPlayerApp.swift */,
+				0263A8101CE159D08A1BD1D4 /* Bridge */,
+				D96005ED319B4E078D32E132 /* Core */,
+				EBCB8577730471E657C5CC44 /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0263A8101CE159D08A1BD1D4 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				265E93DCD7AD4A8A581F3A52 /* PythonBridge.h */,
+				673E0C08763F2A6C7FC6F645 /* PythonBridge.m */,
+				9B31E451895D9C7C59AEC1FD /* TikTokPlayer-Bridging-Header.h */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		2933A90AC9A88D635707203B = {
+			isa = PBXGroup;
+			children = (
+				01B2689F1C3DE0DC932CBCAE /* App */,
+				84D1DCF2F4EFECF017308C56 /* Python */,
+				8DCBE6A00EE7186595CAAAB6 /* ShareExtension */,
+				602A2524E13CD5BAF43E94BA /* Frameworks */,
+				DF08AA4E7674582442E7A216 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		602A2524E13CD5BAF43E94BA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1F37E3C95D45FC909ABC34AB /* Python.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		84D1DCF2F4EFECF017308C56 /* Python */ = {
+			isa = PBXGroup;
+			children = (
+				15EF2E472232A85A95061521 /* app */,
+				7D1F977BE8037138EFD5D4C6 /* app_packages */,
+			);
+			path = Python;
+			sourceTree = "<group>";
+		};
+		8DCBE6A00EE7186595CAAAB6 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				19BFF1388679E9788DC14943 /* Info.plist */,
+				85BEFEE0B054B6D6F9CD06FB /* PrivacyInfo.xcprivacy */,
+				14C1DB52AFEF163BBA4AA629 /* ShareExtension.entitlements */,
+				0F14AEA9E2B2A97D8E6C7B24 /* ShareViewController.swift */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		D96005ED319B4E078D32E132 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				9706E83A7CE5EF53BC293857 /* AudioPlayer.swift */,
+				B687999C721C409EEFFD4334 /* Equalizer.swift */,
+				6E37F025E1E75F06281E713D /* LibraryManager.swift */,
+				A4989EBF2663AE4A3178B016 /* Models.swift */,
+				AC216B65B3482983AEE9EBEE /* SharedInbox.swift */,
+				88F2D3F65BDE96B979A9B17C /* YTDLP.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		DF08AA4E7674582442E7A216 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A4DBF291217B3B5D682289DC /* GhostuneShare.appex */,
+				DCEDBCE573A5F3DB72B70992 /* TikTokPlayer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EBCB8577730471E657C5CC44 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3145B0DAC2254DA94D3AA24B /* CollectionView.swift */,
+				B688AEAB884E2D8273B3263D /* Components.swift */,
+				8F96E74D7C55F96FAFC687AF /* EditListView.swift */,
+				936FDD808A49ECC5770664D4 /* Haptics.swift */,
+				6DE254D1D6A4F3C298DD82E6 /* HomeView.swift */,
+				EAC1B996358EFF3BD16EB7F3 /* LibraryView.swift */,
+				8B052DB467F44C90D2D63BC4 /* OnboardingView.swift */,
+				1706651E7B381D4CC127225B /* PlayerViews.swift */,
+				471C0095B949A957B62ECF0E /* RootView.swift */,
+				5715557351DE5987DC0748D6 /* SearchView.swift */,
+				015ADA5A7298ECE5EA68D86F /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		75AE3C5F9C408188822FF125 /* TikTokPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0AB6DA1DFD8F94650D55579 /* Build configuration list for PBXNativeTarget "TikTokPlayer" */;
+			buildPhases = (
+				41158994440BED54C3D5899A /* Sources */,
+				BAE43A984B9D58AE5449B95C /* Resources */,
+				18978DB2AD505E647E44ED05 /* Frameworks */,
+				77A8871339D7EBB536C1E78C /* Embed Foundation Extensions */,
+				C37C6194B59529087FFDA84E /* Embed Frameworks */,
+				A5E58B26DA58532D6CEE0901 /* Install Python runtime */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B2D9B6B16D86264AB66E793 /* PBXTargetDependency */,
+			);
+			name = TikTokPlayer;
+			packageProductDependencies = (
+			);
+			productName = TikTokPlayer;
+			productReference = DCEDBCE573A5F3DB72B70992 /* TikTokPlayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BB561E4EB3FA1347E805A834 /* GhostuneShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCF5059B3E4AB71CF3D4245A /* Build configuration list for PBXNativeTarget "GhostuneShare" */;
+			buildPhases = (
+				21EC21C1B50FC94CFA8F010D /* Sources */,
+				ED053DF2A68DFA62301C1209 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GhostuneShare;
+			packageProductDependencies = (
+			);
+			productName = GhostuneShare;
+			productReference = A4DBF291217B3B5D682289DC /* GhostuneShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C43AC6D02B8166E2E4B9E86 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					75AE3C5F9C408188822FF125 = {
+						DevelopmentTeam = 8MM5MR5TJ9;
+						ProvisioningStyle = Automatic;
+					};
+					BB561E4EB3FA1347E805A834 = {
+						DevelopmentTeam = 8MM5MR5TJ9;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F98B0631CE33708E42109658 /* Build configuration list for PBXProject "TikTokPlayer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2933A90AC9A88D635707203B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DF08AA4E7674582442E7A216 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				75AE3C5F9C408188822FF125 /* TikTokPlayer */,
+				BB561E4EB3FA1347E805A834 /* GhostuneShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BAE43A984B9D58AE5449B95C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62367B29E1E50CC797317974 /* Assets.xcassets in Resources */,
+				73E3311EE63F1EB3E1D4B297 /* PrivacyInfo.xcprivacy in Resources */,
+				1920AA99B6D4768E6EFD65FB /* app in Resources */,
+				CC5A49A75EA87E775F007496 /* app_packages in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED053DF2A68DFA62301C1209 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CCF170F4C61B6D8F1DAF61FD /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A5E58B26DA58532D6CEE0901 /* Install Python runtime */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Install Python runtime";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nsource \"$PROJECT_DIR/Vendor/python/Python.xcframework/build/utils.sh\"\ninstall_python Vendor/python/Python.xcframework app_packages\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		21EC21C1B50FC94CFA8F010D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D54FF0708DFAAEFE90A96161 /* ShareViewController.swift in Sources */,
+				63C4932F78571CD10BAE07AD /* SharedInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		41158994440BED54C3D5899A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C445834159DED050C02ED8C /* AudioPlayer.swift in Sources */,
+				50D414A2BCE04039F4D70181 /* CollectionView.swift in Sources */,
+				F226370F6FA2B138E3FF22B6 /* Components.swift in Sources */,
+				34E9E81D8EE14F55C8F09966 /* EditListView.swift in Sources */,
+				731A3EF826CBC7BCE43F3EEB /* Equalizer.swift in Sources */,
+				4209B37D7C41D011985B5813 /* Haptics.swift in Sources */,
+				805DFE00DAFD0312163B7BE3 /* HomeView.swift in Sources */,
+				7751585DA3A22C53BC85197B /* LibraryManager.swift in Sources */,
+				8829E55CA8EB55ECE05E00E8 /* LibraryView.swift in Sources */,
+				B2B0BF2A1CEE33397B0449C2 /* Models.swift in Sources */,
+				98E073C8D5BC1562B796ACF1 /* OnboardingView.swift in Sources */,
+				33F91D1855BD700901511AAD /* PlayerViews.swift in Sources */,
+				F4036CCC6BB1C96763EB22F4 /* PythonBridge.m in Sources */,
+				F89ACFDE48793945DB87140D /* RootView.swift in Sources */,
+				F4398A49782342A45F347A8D /* SearchView.swift in Sources */,
+				7F2740427E0182579B217142 /* SettingsView.swift in Sources */,
+				911A5807157BDBC657A5348E /* SharedInbox.swift in Sources */,
+				D4B2F5930B236BBE7C7211AE /* TikTokPlayerApp.swift in Sources */,
+				A5F555C8D4BF6DE16D0A37BD /* YTDLP.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3B2D9B6B16D86264AB66E793 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BB561E4EB3FA1347E805A834 /* GhostuneShare */;
+			targetProxy = 2B0B6CAF178322CB1F465666 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		10CCF77C7046E9222D29C8B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1CE17A376037D3AA5E3665BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/TikTokPlayer.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/python\"",
+				);
+				HEADER_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune;
+				PRODUCT_NAME = Ghostune;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "App/Bridge/TikTokPlayer-Bridging-Header.h";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		49AFC6A294AA78CA6CE0E8B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune.share;
+				PRODUCT_NAME = GhostuneShare;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		545958D7A50E78EEF6C1E4D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8MM5MR5TJ9;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6579CEB6BF55C3BDDFB48DF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune.share;
+				PRODUCT_NAME = GhostuneShare;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A3BF7EAB09EF4232B1EF2970 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/TikTokPlayer.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Vendor/python\"",
+				);
+				HEADER_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = digital.wisk.ghostune;
+				PRODUCT_NAME = Ghostune;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "App/Bridge/TikTokPlayer-Bridging-Header.h";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C0AB6DA1DFD8F94650D55579 /* Build configuration list for PBXNativeTarget "TikTokPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3BF7EAB09EF4232B1EF2970 /* Debug */,
+				1CE17A376037D3AA5E3665BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCF5059B3E4AB71CF3D4245A /* Build configuration list for PBXNativeTarget "GhostuneShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				49AFC6A294AA78CA6CE0E8B6 /* Debug */,
+				6579CEB6BF55C3BDDFB48DF4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F98B0631CE33708E42109658 /* Build configuration list for PBXProject "TikTokPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10CCF77C7046E9222D29C8B9 /* Debug */,
+				545958D7A50E78EEF6C1E4D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4C43AC6D02B8166E2E4B9E86 /* Project object */;
+}

@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to Ghostune are listed here.
+
+## 1.0 (build 1) — 2026-12-02
+
+First public release.
+
+- Import public TikTok collections by link or from TikTok's share sheet.
+- Offline library: liked sounds, all sounds, history, playlists, collections.
+- Player with background and lock-screen playback, shuffle, repeat, queue, sleep timer and AirPlay.
+- Crossfade, volume levelling and a 10-band equalizer with 12 presets.
+- Video background behind the player.
+- Automatic collection sync at launch.
+- Customizable home screen, sorting, list editing and in-app yt-dlp updates.

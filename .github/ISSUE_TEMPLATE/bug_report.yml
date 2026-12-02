@@ -1,0 +1,49 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Before reporting
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I updated yt-dlp from Settings and the problem is still there.
+          required: true
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Ghostune version
+      description: Shown at the bottom of Settings.
+      placeholder: "1.0 (1)"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: iPhone model and iOS version
+      placeholder: "iPhone 16, iOS 26.1"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Installed with
+      options: [AltStore, SideStore, Xcode, Other]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Screenshots or recording
+      description: Optional. Do not share private collection links.

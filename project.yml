@@ -1,0 +1,65 @@
+name: TikTokPlayer
+options:
+  bundleIdPrefix: digital.wisk
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEVELOPMENT_TEAM: 8MM5MR5TJ9
+targets:
+  TikTokPlayer:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Python/app
+        type: folder
+        buildPhase: resources
+      - path: Python/app_packages
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: Vendor/python/Python.xcframework
+        embed: true
+        codeSign: true
+      - target: GhostuneShare
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: digital.wisk.ghostune
+        PRODUCT_NAME: Ghostune
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/TikTokPlayer.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridge/TikTokPlayer-Bridging-Header.h
+        HEADER_SEARCH_PATHS: "$(BUILT_PRODUCTS_DIR)/Python.framework/Headers"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ONLY_ACTIVE_ARCH: YES
+    postBuildScripts:
+      - name: Install Python runtime
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          source "$PROJECT_DIR/Vendor/python/Python.xcframework/build/utils.sh"
+          install_python Vendor/python/Python.xcframework app_packages
+
+  # Share sheet extension: TikTok → Partager → Ghostune
+  GhostuneShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: App/Core/SharedInbox.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: digital.wisk.ghostune.share
+        PRODUCT_NAME: GhostuneShare
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_STRICT_CONCURRENCY: minimal
