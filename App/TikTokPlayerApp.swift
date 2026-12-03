@@ -6,6 +6,7 @@ struct TikTokPlayerApp: App {
     let container: ModelContainer
     @State private var library: LibraryManager
     @State private var player = AudioPlayer()
+    @State private var updates = UpdateChecker()
 
     init() {
         let container = try! ModelContainer(for: Track.self, TTCollection.self, Playlist.self)
@@ -24,6 +25,7 @@ struct TikTokPlayerApp: App {
             RootView()
                 .environment(library)
                 .environment(player)
+                .environment(updates)
                 .tint(Theme.accent)
                 .hapticButtonStyle(.automatic)
                 .preferredColorScheme(.dark)

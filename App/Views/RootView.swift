@@ -6,6 +6,7 @@ enum AppTab: Hashable { case home, search, library }
 struct RootView: View {
     @Environment(AudioPlayer.self) private var player
     @Environment(LibraryManager.self) private var library
+    @Environment(UpdateChecker.self) private var updates
     @Environment(\.scenePhase) private var scenePhase
     @State private var tab: AppTab = .home
     @State private var showNowPlaying = false
@@ -77,6 +78,14 @@ struct RootView: View {
                 importShared()
                 library.fetchMissingVideos()
                 Task { await library.autoSync() }
+                Task { await updates.check() }
+            }
+        }
+        // A new version is in the source: say so once, when the app opens (not over the onboarding).
+        .sheet(isPresented: Binding(get: { updates.showPopup && onboardingDone }, set: { updates.showPopup = $0 })) {
+            if let release = updates.available {
+                UpdateSheet(release: release, currentVersion: updates.currentVersion)
+                    .tint(Theme.accent)
             }
         }
         .alert("Spooky a un souci 👻", isPresented: Binding(get: { library.lastError != nil }, set: { if !$0 { library.lastError = nil } })) {

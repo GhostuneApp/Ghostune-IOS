@@ -84,6 +84,7 @@ struct HomeView: View {
     @Binding var tab: AppTab
     @Environment(LibraryManager.self) private var library
     @Environment(AudioPlayer.self) private var player
+    @Environment(UpdateChecker.self) private var updates
     @Query(sort: \TTCollection.createdAt, order: .reverse) private var collections: [TTCollection]
     @Query(sort: \Playlist.updatedAt, order: .reverse) private var playlists: [Playlist]
     @Query(sort: \Track.addedAt, order: .reverse) private var tracks: [Track]
@@ -119,6 +120,12 @@ struct HomeView: View {
                     if !done.isEmpty { filterChips }
                 }
 
+                if let release = updates.available {
+                    UpdateBanner(version: release.version) { updates.showPopup = true }
+                        .padding(.horizontal)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+
                 if library.isDownloading {
                     DownloadBanner().padding(.horizontal, 14).padding(.vertical, 10)
                         .background(Theme.card, in: .rect(cornerRadius: 12, style: .continuous))
@@ -147,6 +154,7 @@ struct HomeView: View {
             .padding(.bottom)
             .animation(.spring(duration: 0.4), value: layoutRaw)
             .animation(.snappy(duration: 0.25), value: filter)
+            .animation(.spring(duration: 0.4), value: updates.available)
         }
         // Pull down to look for new sounds in every collection.
         .refreshable { await refresh() }

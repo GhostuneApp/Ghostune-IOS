@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		1920AA99B6D4768E6EFD65FB /* app in Resources */ = {isa = PBXBuildFile; fileRef = 15EF2E472232A85A95061521 /* app */; };
+		237F783D81785C69F032F1F0 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BAC8F4246AE769E082B7F3 /* UpdateChecker.swift */; };
 		33F91D1855BD700901511AAD /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1706651E7B381D4CC127225B /* PlayerViews.swift */; };
 		34E9E81D8EE14F55C8F09966 /* EditListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F96E74D7C55F96FAFC687AF /* EditListView.swift */; };
+		3D86F99CCA5BF93123D3665E /* UpdateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11D715831DBD17774E2AF9D /* UpdateViews.swift */; };
 		4209B37D7C41D011985B5813 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 936FDD808A49ECC5770664D4 /* Haptics.swift */; };
 		44FA4F174C31AF86F223DC90 /* Python.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1F37E3C95D45FC909ABC34AB /* Python.xcframework */; };
 		50D414A2BCE04039F4D70181 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3145B0DAC2254DA94D3AA24B /* CollectionView.swift */; };
@@ -103,11 +105,13 @@
 		A4989EBF2663AE4A3178B016 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		A4DBF291217B3B5D682289DC /* GhostuneShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GhostuneShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AC216B65B3482983AEE9EBEE /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
+		B2BAC8F4246AE769E082B7F3 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		B687999C721C409EEFFD4334 /* Equalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Equalizer.swift; sourceTree = "<group>"; };
 		B688AEAB884E2D8273B3263D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		DCEDBCE573A5F3DB72B70992 /* TikTokPlayer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TikTokPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF5E4A843490CFB80362A275 /* TikTokPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TikTokPlayerApp.swift; sourceTree = "<group>"; };
 		EAC1B996358EFF3BD16EB7F3 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		F11D715831DBD17774E2AF9D /* UpdateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -194,6 +198,7 @@
 				6E37F025E1E75F06281E713D /* LibraryManager.swift */,
 				A4989EBF2663AE4A3178B016 /* Models.swift */,
 				AC216B65B3482983AEE9EBEE /* SharedInbox.swift */,
+				B2BAC8F4246AE769E082B7F3 /* UpdateChecker.swift */,
 				88F2D3F65BDE96B979A9B17C /* YTDLP.swift */,
 			);
 			path = Core;
@@ -222,6 +227,7 @@
 				471C0095B949A957B62ECF0E /* RootView.swift */,
 				5715557351DE5987DC0748D6 /* SearchView.swift */,
 				015ADA5A7298ECE5EA68D86F /* SettingsView.swift */,
+				F11D715831DBD17774E2AF9D /* UpdateViews.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -385,6 +391,8 @@
 				7F2740427E0182579B217142 /* SettingsView.swift in Sources */,
 				911A5807157BDBC657A5348E /* SharedInbox.swift in Sources */,
 				D4B2F5930B236BBE7C7211AE /* TikTokPlayerApp.swift in Sources */,
+				237F783D81785C69F032F1F0 /* UpdateChecker.swift in Sources */,
+				3D86F99CCA5BF93123D3665E /* UpdateViews.swift in Sources */,
 				A5F555C8D4BF6DE16D0A37BD /* YTDLP.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
