@@ -22,6 +22,15 @@
       ],
       "versions": [
         {
+          "version": "1.2",
+          "buildVersion": "4",
+          "date": "2026-12-03",
+          "localizedDescription": "Ghostune te prévient quand une nouvelle version est prête : un message au lancement avec les nouveautés, et un bandeau sur l'Accueil jusqu'à la mise à jour.",
+          "downloadURL": "https://github.com/GhostuneApp/Ghostune-IOS/releases/download/v1.2/Ghostune.ipa",
+          "size": 27057079,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.1",
           "buildVersion": "2",
           "date": "2026-12-03",
