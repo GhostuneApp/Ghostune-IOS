@@ -147,7 +147,7 @@ struct HomeView: View {
                         sectionView(s, d)
                     }
                     Button { showCustomize = true } label: {
-                        Label("Personnaliser l'accueil", systemImage: "slider.horizontal.3")
+                        Label("Personnaliser l'accueil", lucide: "sliders-horizontal", size: 17)
                             .font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 16).padding(.vertical, 10)
                             .background(Theme.card, in: .capsule)
@@ -198,7 +198,7 @@ struct HomeView: View {
             Text("Accueil").font(.largeTitle.bold())
             Spacer()
             Button { showAdd = true } label: {
-                Image(systemName: "plus").font(.title2.weight(.medium)).frame(width: 44, height: 44)
+                LucideIcon("plus", size: 22).frame(width: 44, height: 44)
             }
             .accessibilityLabel("Ajouter une collection")
         }
@@ -383,7 +383,7 @@ struct HomeView: View {
         let favCount = tracks.filter(\.isFavorite).count
         return LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
             NavigationLink { FavoritesView() } label: {
-                quickTile(cover: AnyView(FlatSymbolCover(symbol: "heart.fill", size: 56, background: Theme.accent, foreground: Theme.accentInk)),
+                quickTile(cover: AnyView(FlatSymbolCover(symbol: "heart-fill", size: 56, background: Theme.accent, foreground: Theme.accentInk)),
                           title: "Titres likés", subtitle: sonsLabel(favCount), playing: player.isPlaying && player.contextKey == ListRoute.favorites.contextKey)
             }
             Button {
@@ -393,7 +393,7 @@ struct HomeView: View {
             }
             .buttonHaptic(.medium)
             NavigationLink { AllTracksView() } label: {
-                quickTile(cover: AnyView(FlatSymbolCover(symbol: "music.note.list", size: 56)),
+                quickTile(cover: AnyView(FlatSymbolCover(symbol: "list-music", size: 56)),
                           title: "Tous les sons", subtitle: sonsLabel(done.count), playing: player.isPlaying && player.contextKey == ListRoute.all.contextKey)
             }
             ForEach(collections.prefix(3)) { c in
@@ -416,8 +416,8 @@ struct HomeView: View {
                 .foregroundStyle(playing ? Theme.accent : .primary)
             Spacer(minLength: 0)
             if playing {
-                Image(systemName: "waveform").font(.caption.bold()).foregroundStyle(Theme.accent)
-                    .symbolEffect(.variableColor.iterative)
+                LucideIcon("audio-lines", size: 13).foregroundStyle(Theme.accent)
+                    .nowPlayingPulse()
                     .padding(.trailing, 10)
             }
         }
@@ -454,9 +454,9 @@ struct HomeView: View {
                             ZStack(alignment: .bottomTrailing) {
                                 ArtworkView(url: t.artworkURL, size: 140, corner: 6)
                                 if player.current?.id == t.videoID {
-                                    Image(systemName: "waveform").font(.caption.bold()).padding(6)
+                                    LucideIcon("audio-lines", size: 13).padding(6)
                                         .background(.ultraThinMaterial, in: .circle).padding(6)
-                                        .symbolEffect(.variableColor.iterative)
+                                        .nowPlayingPulse()
                                 }
                             }
                             Text(t.displayTitle).font(.subheadline.weight(.medium)).lineLimit(2)
@@ -528,8 +528,7 @@ struct CustomizeHomeView: View {
                 Section {
                     ForEach(Array(items.enumerated()), id: \.element.section) { i, item in
                         HStack(spacing: 14) {
-                            Image(systemName: item.section.icon)
-                                .font(.system(size: 15, weight: .semibold))
+                            LucideIcon(item.section.icon, size: 15)
                                 .foregroundStyle(.white)
                                 .frame(width: 32, height: 32)
                                 .background(item.section.color.gradient, in: .rect(cornerRadius: 8))

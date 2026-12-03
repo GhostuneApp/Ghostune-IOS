@@ -118,7 +118,7 @@ private struct TopBar: View {
     var body: some View {
         HStack {
             if let back {
-                Button(action: back) { Image(systemName: "chevron.left").font(.title3.weight(.semibold)).frame(width: 44, height: 44) }
+                Button(action: back) { LucideIcon("chevron-left", size: 20).frame(width: 44, height: 44) }
                     .foregroundStyle(Theme.accent)
                     .accessibilityLabel("Retour")
             } else {
@@ -145,7 +145,7 @@ private struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                if let icon { Image(systemName: icon) }
+                if let icon { LucideIcon(icon) }
                 Text(title)
             }
             .font(.headline)
@@ -190,9 +190,9 @@ private struct WelcomeStep: View {
                         .font(.body).foregroundStyle(Theme.textSecondary)
                         .padding(.top, 10)
                     VStack(alignment: .leading, spacing: 14) {
-                        fact("wifi.slash", "Hors ligne, sans compte, sans serveur")
-                        fact("lock.fill", "Lecture écran verrouillé et AirPlay")
-                        fact("arrow.triangle.2.circlepath", "Tes collections restent à jour toutes seules")
+                        fact("wifi-off", "Hors ligne, sans compte, sans serveur")
+                        fact("lock", "Lecture écran verrouillé et AirPlay")
+                        fact("refresh-cw", "Tes collections restent à jour toutes seules")
                     }
                     .padding(.top, 22)
                 }
@@ -211,11 +211,11 @@ private struct WelcomeStep: View {
     /// Spooky watching over three record-like covers (gradient placeholders, no user content yet).
     private var shelf: some View {
         ZStack(alignment: .top) {
-            cover(colors: [Color(red: 1.0, green: 0.3, blue: 0.75), Theme.accent], symbol: "heart.fill")
+            cover(colors: [Color(red: 1.0, green: 0.3, blue: 0.75), Theme.accent], symbol: "heart-fill")
                 .rotationEffect(.degrees(-9)).offset(x: -92, y: 66).opacity(0.8)
-            cover(colors: [Color(red: 0.25, green: 0.55, blue: 1.0), Theme.accent], symbol: "clock.fill")
+            cover(colors: [Color(red: 0.25, green: 0.55, blue: 1.0), Theme.accent], symbol: "clock")
                 .rotationEffect(.degrees(9)).offset(x: 92, y: 66).opacity(0.8)
-            cover(colors: [Theme.secondary, Theme.accent], symbol: "music.note")
+            cover(colors: [Theme.secondary, Theme.accent], symbol: "music")
                 .offset(y: 52)
             SpookyImage(size: 84)
         }
@@ -227,13 +227,13 @@ private struct WelcomeStep: View {
         RoundedRectangle(cornerRadius: 14, style: .continuous)
             .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
             .frame(width: 140, height: 140)
-            .overlay(Image(systemName: symbol).font(.system(size: 52, weight: .bold)).foregroundStyle(.white))
+            .overlay(LucideIcon(symbol, size: 52).foregroundStyle(.white))
             .shadow(color: .black.opacity(0.5), radius: 24, y: 14)
     }
 
     private func fact(_ icon: String, _ text: String) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: icon).font(.title3).foregroundStyle(Theme.accent).frame(width: 28)
+            LucideIcon(icon, size: 20).foregroundStyle(Theme.accent).frame(width: 28)
             Text(text).font(.body)
         }
     }
@@ -275,7 +275,7 @@ private struct ShareStep: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 4) {
-                PrimaryButton(title: "Ouvrir TikTok", icon: "arrow.up.forward.app", action: openTikTok)
+                PrimaryButton(title: "Ouvrir TikTok", icon: "square-arrow-out-up-right", action: openTikTok)
                 Button("Je préfère coller un lien", action: paste)
                     .font(.body.weight(.medium)).foregroundStyle(Theme.accent).frame(minHeight: 44)
             }
@@ -336,7 +336,7 @@ private struct DemoPhone: View {
     }
 
     private func header(_ title: String, _ icon: String) -> some View {
-        HStack { Text(title).font(.caption.bold()); Spacer(); Image(systemName: icon).font(.caption2) }
+        HStack { Text(title).font(.caption.bold()); Spacer(); LucideIcon(icon, size: 12) }
     }
 
     private func tile(_ colors: [Color], ring: Bool = false) -> some View {
@@ -373,7 +373,7 @@ private struct DemoPhone: View {
     private var appRow: some View {
         ZStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 10) {
-                header("Gym", "square.and.arrow.up")
+                header("Gym", "share")
                 HStack(spacing: 6) { tile(palette[0]); tile(palette[1]) }
                 Spacer(minLength: 0)
             }
@@ -383,7 +383,7 @@ private struct DemoPhone: View {
                     ForEach(0..<3) { _ in Circle().fill(grey).frame(width: 30) }
                     VStack(spacing: 3) {
                         Circle().fill(grey).frame(width: 30)
-                            .overlay(Image(systemName: "ellipsis").font(.system(size: 11, weight: .bold)))
+                            .overlay(LucideIcon("ellipsis", size: 11))
                             .overlay(Circle().stroke(Theme.accent, lineWidth: 2).padding(-2))
                         Text("Plus").font(.system(size: 8, weight: .semibold))
                     }
@@ -503,8 +503,7 @@ private struct PasteStep: View {
 
                     if let d = detected, error == nil {
                         HStack(spacing: 12) {
-                            Image(systemName: "rectangle.stack.fill")
-                                .font(.title3).foregroundStyle(.white)
+                            LucideIcon("layers", size: 20).foregroundStyle(.white)
                                 .frame(width: 48, height: 48)
                                 .background(Theme.gradient, in: .rect(cornerRadius: 8))
                             VStack(alignment: .leading, spacing: 2) {
@@ -512,7 +511,7 @@ private struct PasteStep: View {
                                 Text(d.subtitle).font(.caption).foregroundStyle(Theme.textSecondary).lineLimit(1)
                             }
                             Spacer()
-                            Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(Theme.accent)
+                            LucideIcon("circle-check", size: 22).foregroundStyle(Theme.accent)
                         }
                         .padding(12)
                         .background(Theme.card, in: .rect(cornerRadius: 16))
@@ -522,7 +521,7 @@ private struct PasteStep: View {
 
                     if let error {
                         HStack(alignment: .top, spacing: 10) {
-                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Color(red: 1.0, green: 0.48, blue: 0.52))
+                            LucideIcon("triangle-alert").foregroundStyle(Color(red: 1.0, green: 0.48, blue: 0.52))
                             Text(error).font(.subheadline)
                             Spacer(minLength: 0)
                         }
@@ -532,7 +531,7 @@ private struct PasteStep: View {
                         .transition(.opacity)
                     }
 
-                    Label("Un lien vers une seule vidéo marche aussi.", systemImage: "info.circle")
+                    Label("Un lien vers une seule vidéo marche aussi.", lucide: "info", size: 14)
                         .font(.subheadline).foregroundStyle(Theme.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.top, 18)
@@ -561,7 +560,7 @@ private struct PasteStep: View {
 
     private var field: some View {
         HStack(spacing: 10) {
-            Image(systemName: "link").foregroundStyle(.secondary)
+            LucideIcon("link").foregroundStyle(.secondary)
             TextField("ou colle le lien ici…", text: $link)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -571,7 +570,7 @@ private struct PasteStep: View {
                 .onSubmit { Task { await add() } }
                 .disabled(loading)
             if !link.isEmpty && !loading {
-                Button { link = ""; error = nil } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                Button { link = ""; error = nil } label: { LucideIcon("circle-x").foregroundStyle(.secondary) }
                     .accessibilityLabel("Effacer")
             }
         }
@@ -646,7 +645,7 @@ private struct ImportStep: View {
                     .padding(.top, 14)
 
                     HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: "square.and.arrow.up").foregroundStyle(Theme.accent)
+                        LucideIcon("share").foregroundStyle(Theme.accent)
                         Text("**Pour ajouter une autre collection :** dans TikTok, touche **Partager → Ghostune**.")
                             .font(.subheadline).foregroundStyle(Theme.textSecondary)
                     }
@@ -658,7 +657,7 @@ private struct ImportStep: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 4) {
-                PrimaryButton(title: ready == 0 ? "Premiers sons en route…" : "Écouter maintenant", icon: "play.fill", haptic: .medium, action: listen)
+                PrimaryButton(title: ready == 0 ? "Premiers sons en route…" : "Écouter maintenant", icon: "play-fill", haptic: .medium, action: listen)
                     .opacity(ready == 0 ? 0.4 : 1)
                     .disabled(ready == 0)
                 Button("Aller à l'accueil", action: home)

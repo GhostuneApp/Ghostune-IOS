@@ -34,36 +34,36 @@ struct SettingsView: View {
                 // Lecture
                 Section("Lecture") {
                     VStack(alignment: .leading, spacing: 12) {
-                        SettingsLabel("Fond du lecteur", icon: "play.rectangle.fill", color: .pink)
+                        SettingsLabel("Fond du lecteur", icon: "square-play", color: .pink)
                         HStack(spacing: 12) {
-                            backgroundChoice("artwork", title: "Pochette", icon: "photo.fill")
-                            backgroundChoice("video", title: "Vidéo", icon: "play.rectangle.fill")
+                            backgroundChoice("artwork", title: "Pochette", icon: "image")
+                            backgroundChoice("video", title: "Vidéo", icon: "square-play")
                         }
                         if bgMode == "video" && library.videosPending > 0 {
-                            Label("Spooky télécharge \(library.videosPending) vidéo\(library.videosPending > 1 ? "s" : "")…", systemImage: "arrow.down.circle")
+                            Label("Spooky télécharge \(library.videosPending) vidéo\(library.videosPending > 1 ? "s" : "")…", lucide: "circle-arrow-down", size: 16)
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
                     .padding(.vertical, 4)
 
                     NavigationLink { EqualizerView() } label: {
-                        SettingsLabel("Égaliseur", icon: "slider.vertical.3", color: Theme.accent,
+                        SettingsLabel("Égaliseur", icon: "sliders-vertical", color: Theme.accent,
                                       value: player.equalizer.enabled ? player.equalizer.presetName : "Désactivé")
                     }
                     VStack(alignment: .leading, spacing: 6) {
-                        SettingsLabel("Fondu enchaîné", icon: "wave.3.right", color: .orange,
+                        SettingsLabel("Fondu enchaîné", icon: "blend", color: .orange,
                                       value: player.crossfade == 0 ? "Désactivé" : "\(Int(player.crossfade)) s")
                         Slider(value: Binding(get: { player.crossfade }, set: { player.crossfade = $0 }), in: 0...10, step: 1)
                             .tint(Theme.accent)
                             .sensoryFeedback(.selection, trigger: player.crossfade)
                     }
                     Toggle(isOn: Binding(get: { player.normalizeVolume }, set: { player.normalizeVolume = $0 })) {
-                        SettingsLabel("Égaliser le volume", icon: "speaker.wave.2.fill", color: .green,
+                        SettingsLabel("Égaliser le volume", icon: "volume-2", color: .green,
                                       subtitle: "Tous les sons au même niveau")
                     }
                     .tint(Theme.accent)
                     NavigationLink { CustomizeHomeView(layoutRaw: $layoutRaw) } label: {
-                        SettingsLabel("Personnaliser l'accueil", icon: "square.grid.2x2.fill", color: .indigo)
+                        SettingsLabel("Personnaliser l'accueil", icon: "layout-grid", color: .indigo)
                     }
                 }
                 .listRowBackground(Theme.row)
@@ -71,14 +71,14 @@ struct SettingsView: View {
                 // Bibliothèque
                 Section {
                     Toggle(isOn: $autoSync) {
-                        SettingsLabel("Synchro auto à l'ouverture", icon: "arrow.triangle.2.circlepath", color: .blue)
+                        SettingsLabel("Synchro auto à l'ouverture", icon: "refresh-cw", color: .blue)
                     }
                     .tint(Theme.accent)
                     .sensoryFeedback(.selection, trigger: autoSync)
 
                     Button { Task { await library.syncAll() } } label: {
                         HStack {
-                            SettingsLabel("Synchroniser maintenant", icon: "icloud.and.arrow.down.fill", color: .teal)
+                            SettingsLabel("Synchroniser maintenant", icon: "cloud-download", color: .teal)
                             if library.isAutoSyncing { Spacer(); ProgressView() }
                         }
                     }
@@ -86,13 +86,13 @@ struct SettingsView: View {
 
                     if failed > 0 {
                         Button { library.retryAllFailed() } label: {
-                            SettingsLabel("Réessayer les échecs", icon: "arrow.clockwise", color: .orange, value: "\(failed)")
+                            SettingsLabel("Réessayer les échecs", icon: "rotate-cw", color: .orange, value: "\(failed)")
                         }
                     }
 
                     if oldAudio > 0 {
                         Button { library.redownloadOldAudio() } label: {
-                            SettingsLabel("Retélécharger les anciens sons", icon: "waveform.badge.plus", color: .purple, value: "\(oldAudio)")
+                            SettingsLabel("Retélécharger les anciens sons", icon: "download", color: .purple, value: "\(oldAudio)")
                         }
                     }
                 } header: {
@@ -123,12 +123,12 @@ struct SettingsView: View {
 
                     if sizes.videos > 0 {
                         Button { confirmVideos = true } label: {
-                            SettingsLabel("Supprimer les vidéos", icon: "film.stack", color: .pink,
+                            SettingsLabel("Supprimer les vidéos", icon: "film", color: .pink,
                                           value: ByteCountFormatter.string(fromByteCount: sizes.videos, countStyle: .file))
                         }
                     }
                     Button(role: .destructive) { confirmDelete = true } label: {
-                        SettingsLabel("Tout supprimer", icon: "trash.fill", color: .red)
+                        SettingsLabel("Tout supprimer", icon: "trash-2", color: .red)
                     }
                 }
                 .listRowBackground(Theme.row)
@@ -138,12 +138,12 @@ struct SettingsView: View {
                     LabeledContent {
                         Text(version).monospacedDigit()
                     } label: {
-                        SettingsLabel("yt-dlp", icon: "gearshape.2.fill", color: .gray,
+                        SettingsLabel("yt-dlp", icon: "cog", color: .gray,
                                       subtitle: usingUpdate ? "Version mise à jour" : "Version intégrée")
                     }
                     Button { Task { await update() } } label: {
                         HStack {
-                            SettingsLabel("Mettre à jour yt-dlp", icon: "arrow.down.circle.fill", color: .green)
+                            SettingsLabel("Mettre à jour yt-dlp", icon: "circle-arrow-down", color: .green)
                             if updating { Spacer(); ProgressView() }
                         }
                     }
@@ -153,11 +153,11 @@ struct SettingsView: View {
                             YTDLP.removeUpdatedRelease()
                             message = "Redémarre Ghostune pour revenir à la version intégrée."
                         } label: {
-                            SettingsLabel("Revenir à la version intégrée", icon: "arrow.uturn.backward", color: .gray)
+                            SettingsLabel("Revenir à la version intégrée", icon: "undo-2", color: .gray)
                         }
                     }
                     if let message {
-                        Label(message, systemImage: "info.circle").font(.footnote).foregroundStyle(.secondary)
+                        Label(message, lucide: "info", size: 14).font(.footnote).foregroundStyle(.secondary)
                     }
                 } header: {
                     Text("Moteur de téléchargement")
@@ -250,7 +250,7 @@ struct SettingsView: View {
             if tag == "video" { library.fetchMissingVideos() }
         } label: {
             VStack(spacing: 8) {
-                Image(systemName: icon).font(.title2)
+                LucideIcon(icon, size: 22)
                 Text(title).font(.subheadline.weight(.semibold))
             }
             .frame(maxWidth: .infinity)
@@ -316,8 +316,7 @@ struct SettingsLabel: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 14, weight: .semibold))
+            LucideIcon(icon, size: 14)
                 .foregroundStyle(.white)
                 .frame(width: 30, height: 30)
                 .background(color.gradient, in: .rect(cornerRadius: 7))

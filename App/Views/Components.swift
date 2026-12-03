@@ -154,8 +154,7 @@ struct ArtworkView: View {
             } else {
                 ZStack {
                     Theme.gradient.opacity(0.35)
-                    Image(systemName: "music.note")
-                        .font(.system(size: size * 0.4, weight: .semibold))
+                    LucideIcon("music", size: size * 0.4)
                         .foregroundStyle(.white.opacity(0.8))
                 }
             }
@@ -230,8 +229,7 @@ struct SymbolCover: View {
         ZStack {
             RoundedRectangle(cornerRadius: size * 0.12, style: .continuous)
                 .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
-            Image(systemName: symbol)
-                .font(.system(size: size * 0.4, weight: .bold))
+            LucideIcon(symbol, size: size * 0.4)
                 .foregroundStyle(.white)
         }
         .frame(width: size, height: size)
@@ -246,8 +244,7 @@ struct FlatSymbolCover: View {
     var foreground: Color = Theme.accent
 
     var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: size * 0.38, weight: .semibold))
+        LucideIcon(symbol, size: size * 0.38)
             .foregroundStyle(foreground)
             .frame(width: size, height: size)
             .background(background)
@@ -277,7 +274,7 @@ struct TrackRow: View {
                     .lineLimit(1)
                 HStack(spacing: 4) {
                     if track.isFavorite {
-                        Image(systemName: "heart.fill").font(.caption2).foregroundStyle(Theme.accent)
+                        LucideIcon("heart-fill", size: 12).foregroundStyle(Theme.accent)
                     }
                     Text(subtitle)
                         .font(.caption)
@@ -288,14 +285,14 @@ struct TrackRow: View {
             Spacer(minLength: 8)
             switch track.status {
             case .done:
-                if isCurrent { Image(systemName: "waveform").foregroundStyle(Theme.accent).symbolEffect(.variableColor.iterative) }
+                if isCurrent { LucideIcon("audio-lines").foregroundStyle(Theme.accent).nowPlayingPulse() }
                 else { Text(formatTime(track.duration)).font(.caption.monospacedDigit()).foregroundStyle(.secondary) }
             case .downloading:
                 ProgressView().controlSize(.small)
             case .pending:
-                Image(systemName: "arrow.down.circle").foregroundStyle(.secondary)
+                LucideIcon("circle-arrow-down").foregroundStyle(.secondary)
             case .failed:
-                Button(action: onRetry) { Image(systemName: "arrow.clockwise.circle.fill").font(.title3) }
+                Button(action: onRetry) { LucideIcon("rotate-cw", size: 20) }
                     .hapticButtonStyle(.plain).foregroundStyle(Color(red: 1.0, green: 0.48, blue: 0.52))
                     .accessibilityLabel("Réessayer")
             }
@@ -335,39 +332,39 @@ struct TrackActions: ViewModifier {
         content
             .contextMenu {
                 if let p = track.playable {
-                    Button { player.playNext(p) } label: { Label("Lire ensuite", systemImage: "text.line.first.and.arrowtriangle.forward") }
-                    Button { player.addToQueue(p) } label: { Label("Ajouter à la file d'attente", systemImage: "text.line.last.and.arrowtriangle.forward") }
+                    Button { player.playNext(p) } label: { Label("Lire ensuite", lucide: "list-start") }
+                    Button { player.addToQueue(p) } label: { Label("Ajouter à la file d'attente", lucide: "list-end") }
                 }
-                Button { pickingPlaylist = true } label: { Label("Ajouter à une playlist…", systemImage: "music.note.list") }
+                Button { pickingPlaylist = true } label: { Label("Ajouter à une playlist…", lucide: "list-music") }
                 Button { library.toggleFavorite(track) } label: {
-                    Label(track.isFavorite ? "Retirer des favoris" : "J'aime", systemImage: track.isFavorite ? "heart.slash" : "heart")
+                    Label(track.isFavorite ? "Retirer des favoris" : "J'aime", lucide: track.isFavorite ? "heart-off" : "heart")
                 }
                 Divider()
-                Button { newName = track.displayTitle; renaming = true } label: { Label("Renommer", systemImage: "pencil") }
+                Button { newName = track.displayTitle; renaming = true } label: { Label("Renommer", lucide: "pencil") }
                 if track.status == .done {
-                    Button { library.redownload(track) } label: { Label("Retélécharger le son", systemImage: "arrow.down.circle") }
+                    Button { library.redownload(track) } label: { Label("Retélécharger le son", lucide: "circle-arrow-down") }
                 }
                 if let url = URL(string: track.sourceURL) {
-                    Link(destination: url) { Label("Voir sur TikTok", systemImage: "arrow.up.right.square") }
+                    Link(destination: url) { Label("Voir sur TikTok", lucide: "square-arrow-out-up-right") }
                 }
                 if let onRemove, let removeLabel {
-                    Button(role: .destructive, action: onRemove) { Label(removeLabel, systemImage: "minus.circle") }
+                    Button(role: .destructive, action: onRemove) { Label(removeLabel, lucide: "circle-minus") }
                 }
-                Button(role: .destructive) { confirmDelete = true } label: { Label("Supprimer le son", systemImage: "trash") }
+                Button(role: .destructive) { confirmDelete = true } label: { Label("Supprimer le son", lucide: "trash-2") }
             }
             .swipeActions(edge: .leading) {
                 if let p = track.playable {
-                    Button { player.playNext(p) } label: { Label("Lire ensuite", systemImage: "text.line.first.and.arrowtriangle.forward") }
+                    Button { player.playNext(p) } label: { Label("Lire ensuite", lucide: "list-start") }
                         .tint(.indigo)
                 }
-                Button { library.toggleFavorite(track) } label: { Label("J'aime", systemImage: track.isFavorite ? "heart.slash.fill" : "heart.fill") }
+                Button { library.toggleFavorite(track) } label: { Label("J'aime", lucide: track.isFavorite ? "heart-off" : "heart-fill") }
                     .tint(Theme.accent)
             }
             .swipeActions(edge: .trailing) {
                 if let onRemove {
-                    Button(role: .destructive, action: onRemove) { Label(removeLabel ?? "Retirer", systemImage: "minus.circle") }
+                    Button(role: .destructive, action: onRemove) { Label(removeLabel ?? "Retirer", lucide: "circle-minus") }
                 }
-                Button { pickingPlaylist = true } label: { Label("Playlist", systemImage: "music.note.list") }
+                Button { pickingPlaylist = true } label: { Label("Playlist", lucide: "list-music") }
                     .tint(.blue)
             }
             .alert("Renommer le son", isPresented: $renaming) {
@@ -424,7 +421,7 @@ struct PlaylistPicker: View {
                             }
                             Spacer()
                             if tracks.allSatisfy({ p.trackIDs.contains($0.videoID) }) {
-                                Image(systemName: "checkmark").foregroundStyle(Theme.accent)
+                                LucideIcon("check").foregroundStyle(Theme.accent)
                             }
                         }
                     }
@@ -450,5 +447,67 @@ struct PlaylistPicker: View {
     private func artworks(_ p: Playlist) -> [URL?] {
         let byID = Dictionary(allTracks.map { ($0.videoID, $0) }, uniquingKeysWith: { a, _ in a })
         return p.trackIDs.prefix(8).compactMap { byID[$0]?.artworkURL }
+    }
+}
+
+// MARK: - Icons
+
+/// A Lucide icon (lucide.dev, ISC, see THIRD_PARTY_LICENSES.md) from the asset catalog (`lucide-<name>`).
+/// Unlike SF Symbols it doesn't follow `.font`: give it a size (scaled with Dynamic Type). The colour is the
+/// foreground style. `<name>-fill` / `<name>-bold` exist for a few icons (heart, play, house…).
+struct LucideIcon: View {
+    let name: String
+    @ScaledMetric private var size: CGFloat
+
+    init(_ name: String, size: CGFloat = 18) {
+        self.name = name
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .body)
+    }
+
+    var body: some View {
+        Image("lucide-\(name)")
+            .resizable()
+            .renderingMode(.template)
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+extension Image {
+    /// A Lucide icon at its natural 24 pt (menus, labels).
+    init(lucide name: String) { self.init("lucide-\(name)") }
+}
+
+extension Label where Title == Text, Icon == Image {
+    /// `Label(_:systemImage:)` with a Lucide icon.
+    init(_ title: some StringProtocol, lucide name: String) {
+        self.init { Text(title) } icon: { Image(lucide: name) }
+    }
+}
+
+extension Label where Title == Text, Icon == LucideIcon {
+    /// Label set in running text (not a menu): the icon sized to sit with the text's font.
+    init(_ title: some StringProtocol, lucide name: String, size: CGFloat) {
+        self.init { Text(title) } icon: { LucideIcon(name, size: size) }
+    }
+}
+
+extension View {
+    /// Small pop when `value` changes (stands in for `.symbolEffect(.bounce)` on icons that aren't SF Symbols).
+    func iconBounce(_ value: some Equatable) -> some View {
+        keyframeAnimator(initialValue: 1.0, trigger: value) { view, scale in
+            view.scaleEffect(scale)
+        } keyframes: { _ in
+            SpringKeyframe(1.25, duration: 0.15)
+            SpringKeyframe(1.0, duration: 0.35)
+        }
+    }
+
+    /// Slow breathing for the "now playing" indicator (stands in for `.symbolEffect(.variableColor)`).
+    func nowPlayingPulse() -> some View {
+        phaseAnimator([1.0, 0.35]) { view, opacity in
+            view.opacity(opacity)
+        } animation: { _ in .easeInOut(duration: 0.7) }
     }
 }

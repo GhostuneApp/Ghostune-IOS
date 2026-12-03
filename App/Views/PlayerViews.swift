@@ -33,16 +33,14 @@ struct MiniPlayer: View {
                     .clipped()
                     if let t = model {
                         Button { library.toggleFavorite(t) } label: {
-                            Image(systemName: t.isFavorite ? "heart.fill" : "heart").font(.title3)
+                            LucideIcon(t.isFavorite ? "heart-fill" : "heart", size: 20)
                                 .foregroundStyle(t.isFavorite ? Theme.accent : .primary)
-                                .contentTransition(.symbolEffect(.replace))
                                 .frame(width: 44, height: 44)
                         }
                         .buttonHaptic(t.isFavorite ? .soft : .success)
                     }
                     Button { player.togglePlay() } label: {
-                        Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.title2)
-                            .contentTransition(.symbolEffect(.replace))
+                        LucideIcon(player.isPlaying ? "pause-fill" : "play-fill", size: 22)
                             .frame(width: 44, height: 44)
                     }
                     .buttonHaptic(.medium)
@@ -288,7 +286,7 @@ struct NowPlayingView: View {
                             .animation(.spring(duration: 0.45, bounce: 0.3), value: player.isPlaying)
                             .overlay(alignment: .bottom) {
                                 if videoMode {
-                                    Label("Vidéo en téléchargement…", systemImage: "arrow.down.circle")
+                                    Label("Vidéo en téléchargement…", lucide: "circle-arrow-down", size: 14)
                                         .font(.caption.weight(.medium))
                                         .padding(.horizontal, 10).padding(.vertical, 6)
                                         .background(.ultraThinMaterial, in: .capsule)
@@ -319,10 +317,9 @@ struct NowPlayingView: View {
                         Spacer(minLength: 0)
                         if let model {
                             Button { library.toggleFavorite(model) } label: {
-                                Image(systemName: model.isFavorite ? "heart.fill" : "heart").font(.system(size: 28, weight: .semibold))
+                                LucideIcon(model.isFavorite ? "heart-fill" : "heart", size: 28)
                                     .foregroundStyle(model.isFavorite ? Theme.accent : .white)
-                                    .contentTransition(.symbolEffect(.replace))
-                                    .symbolEffect(.bounce, value: model.isFavorite)
+                                    .iconBounce(model.isFavorite)
                                     .frame(width: 56, height: 56)
                                     .contentShape(Rectangle())
                             }
@@ -336,7 +333,7 @@ struct NowPlayingView: View {
 
                     HStack(spacing: 0) {
                         Button { player.toggleShuffle() } label: {
-                            Image(systemName: "shuffle").font(.title3.weight(.semibold))
+                            LucideIcon("shuffle", size: 20)
                                 .foregroundStyle(player.shuffle ? Theme.accent : .white.opacity(0.7))
                                 .frame(width: 48, height: 56)
                                 .overlay(alignment: .bottom) { activeDot(player.shuffle) }
@@ -347,18 +344,16 @@ struct NowPlayingView: View {
                         Button {
                             if player.currentTime > 3 { player.seek(to: 0) } else { changeTrack(forward: false) }
                         } label: {
-                            Image(systemName: "backward.fill").font(.system(size: 34)).frame(width: 64, height: 64).contentShape(Rectangle())
+                            LucideIcon("skip-back-fill", size: 34).frame(width: 64, height: 64).contentShape(Rectangle())
                         }
                         .accessibilityLabel("Précédent")
                         .buttonHaptic(.rigid)
                         Spacer(minLength: 0)
                         Button { player.togglePlay() } label: {
                             // 80 pt: easy to hit mid-set at the gym.
-                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                                .font(.system(size: 34, weight: .bold))
+                            LucideIcon(player.isPlaying ? "pause-fill" : "play-fill", size: 34)
                                 .foregroundStyle(Theme.background)
                                 .offset(x: player.isPlaying ? 0 : 3)
-                                .contentTransition(.symbolEffect(.replace))
                                 .frame(width: 80, height: 80)
                                 .background(.white, in: .circle)
                                 .shadow(color: .black.opacity(0.35), radius: 16, y: 8)
@@ -367,13 +362,13 @@ struct NowPlayingView: View {
                         .buttonHaptic(.medium)
                         Spacer(minLength: 0)
                         Button { changeTrack(forward: true) } label: {
-                            Image(systemName: "forward.fill").font(.system(size: 34)).frame(width: 64, height: 64).contentShape(Rectangle())
+                            LucideIcon("skip-forward-fill", size: 34).frame(width: 64, height: 64).contentShape(Rectangle())
                         }
                         .accessibilityLabel("Suivant")
                         .buttonHaptic(.rigid)
                         Spacer(minLength: 0)
                         Button { player.cycleRepeat() } label: {
-                            Image(systemName: player.repeatMode == .one ? "repeat.1" : "repeat").font(.title3.weight(.semibold))
+                            LucideIcon(player.repeatMode == .one ? "repeat-1" : "repeat", size: 20)
                                 .foregroundStyle(player.repeatMode == .off ? .white.opacity(0.7) : Theme.accent)
                                 .frame(width: 48, height: 56)
                                 .overlay(alignment: .bottom) { activeDot(player.repeatMode != .off) }
@@ -392,13 +387,13 @@ struct NowPlayingView: View {
                                 library.prioritizeVideo(for: track.id)
                             }
                         } label: {
-                            tool(videoMode ? "play.rectangle.fill" : "photo", videoMode ? "Vidéo" : "Pochette", lit: videoMode)
+                            tool(videoMode ? "square-play" : "image", videoMode ? "Vidéo" : "Pochette", lit: videoMode)
                         }
                         Button { showEQ = true } label: {
-                            tool("slider.vertical.3", player.equalizer.enabled ? player.equalizer.presetName : "Égaliseur", lit: player.equalizer.enabled)
+                            tool("sliders-vertical", player.equalizer.enabled ? player.equalizer.presetName : "Égaliseur", lit: player.equalizer.enabled)
                         }
                         speedMenu
-                        Button { showQueue = true } label: { tool("list.bullet", "File", lit: false) }
+                        Button { showQueue = true } label: { tool("list", "File", lit: false) }
                     }
                     .padding(.bottom, 4)
                 }
@@ -428,7 +423,7 @@ struct NowPlayingView: View {
     private func playerHeader(model: Track?) -> some View {
         HStack {
             Button { dismiss() } label: {
-                Image(systemName: "chevron.down").font(.title3.weight(.semibold)).frame(width: 44, height: 44)
+                LucideIcon("chevron-down", size: 20).frame(width: 44, height: 44)
             }
             .accessibilityLabel("Réduire le lecteur")
             Spacer()
@@ -447,18 +442,18 @@ struct NowPlayingView: View {
                 Button {
                     // Let the menu close first, then open the system AirPlay picker.
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { AirPlayPicker.shared.show() }
-                } label: { Label("AirPlay", systemImage: "airplayaudio") }
+                } label: { Label("AirPlay", lucide: "airplay") }
                 sleepMenu
                 Divider()
-                Button { pickingPlaylist = true } label: { Label("Ajouter à une playlist…", systemImage: "music.note.list") }
+                Button { pickingPlaylist = true } label: { Label("Ajouter à une playlist…", lucide: "list-music") }
                 if let model, let url = URL(string: model.sourceURL) {
-                    Link(destination: url) { Label("Voir sur TikTok", systemImage: "arrow.up.right.square") }
+                    Link(destination: url) { Label("Voir sur TikTok", lucide: "square-arrow-out-up-right") }
                 }
                 if let model, model.status == .done {
-                    Button { library.redownload(model) } label: { Label("Retélécharger le son", systemImage: "arrow.down.circle") }
+                    Button { library.redownload(model) } label: { Label("Retélécharger le son", lucide: "circle-arrow-down") }
                 }
             } label: {
-                Image(systemName: "ellipsis").font(.title3.weight(.semibold))
+                LucideIcon("ellipsis", size: 20)
                     .foregroundStyle(sleepActive ? Theme.accent : .white)
                     .frame(width: 44, height: 44)
             }
@@ -490,8 +485,7 @@ struct NowPlayingView: View {
     /// Icon over a short caption; violet when the option is on.
     private func tool(_ symbol: String, _ caption: String, lit: Bool) -> some View {
         VStack(spacing: 3) {
-            Image(systemName: symbol).font(.title3).frame(height: 26)
-                .contentTransition(.symbolEffect(.replace))
+            LucideIcon(symbol, size: 20).frame(height: 26)
             Text(caption).font(.caption2.weight(.medium)).lineLimit(1)
         }
         .foregroundStyle(lit ? Theme.accent : .white.opacity(0.7))
@@ -508,17 +502,17 @@ struct NowPlayingView: View {
                 }
             }
             Toggle(isOn: Binding(get: { player.pitchFollowsSpeed }, set: { player.setPitchFollowsSpeed($0) })) {
-                Label("Effet slowed / sped up", systemImage: "waveform.path")
+                Label("Effet slowed / sped up", lucide: "audio-waveform")
             }
         } label: {
-            tool("gauge.with.dots.needle.67percent", player.rate == 1 ? "Vitesse" : speedLabel(player.rate), lit: player.rate != 1)
+            tool("gauge", player.rate == 1 ? "Vitesse" : speedLabel(player.rate), lit: player.rate != 1)
         }
     }
 
     private var sleepMenu: some View {
         Menu {
             if player.sleepAt != nil || player.sleepAtTrackEnd {
-                Button(role: .destructive) { player.setSleepTimer(minutes: nil) } label: { Label("Désactiver le minuteur", systemImage: "xmark") }
+                Button(role: .destructive) { player.setSleepTimer(minutes: nil) } label: { Label("Désactiver le minuteur", lucide: "x") }
             }
             ForEach([5, 15, 30, 45, 60, 90], id: \.self) { m in
                 Button("\(m) minutes") { player.setSleepTimer(minutes: m) }
@@ -526,7 +520,7 @@ struct NowPlayingView: View {
             Button("Fin du titre") { player.setSleepAtTrackEnd() }
         } label: {
             Label(player.sleepRemaining.map { "Minuteur · \(formatTime($0))" } ?? (player.sleepAtTrackEnd ? "Minuteur · fin du titre" : "Minuteur de sommeil"),
-                  systemImage: "moon.zzz")
+                  lucide: "moon-star")
         }
     }
 

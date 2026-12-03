@@ -8,7 +8,6 @@ struct LibraryView: View {
     @Query(sort: \Playlist.updatedAt, order: .reverse) private var playlists: [Playlist]
     @Query(sort: \Track.addedAt, order: .reverse) private var tracks: [Track]
     @State private var showAdd = false
-    @State private var showSettings = false
     @State private var creatingPlaylist = false
     @State private var newPlaylistName = ""
     @State private var collectionToDelete: TTCollection?
@@ -44,21 +43,7 @@ struct LibraryView: View {
         }
         .themedBackground()
         .navigationTitle("Bibliothèque")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { showSettings = true } label: { Image(systemName: "gearshape") }
-                    .accessibilityLabel("Réglages")
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button { showAdd = true } label: { Label("Collection TikTok", systemImage: "link") }
-                    Button { newPlaylistName = ""; creatingPlaylist = true } label: { Label("Playlist", systemImage: "music.note.list") }
-                } label: { Image(systemName: "plus") }
-                .accessibilityLabel("Ajouter")
-            }
-        }
         .sheet(isPresented: $showAdd) { AddCollectionSheet().hapticButtonStyle(.automatic) }
-        .sheet(isPresented: $showSettings) { SettingsView().hapticButtonStyle(.automatic) }
         .alert("Nouvelle playlist", isPresented: $creatingPlaylist) {
             TextField("Nom", text: $newPlaylistName)
             Button("Annuler", role: .cancel) {}
@@ -92,10 +77,10 @@ struct LibraryView: View {
             ShortcutRow(symbol: "heart", title: "Titres likés",
                         detail: "\(tracks.filter(\.isFavorite).count)") { FavoritesView() }
             Divider().padding(.leading, 58)
-            ShortcutRow(symbol: "music.note", title: "Tous les sons",
+            ShortcutRow(symbol: "music", title: "Tous les sons",
                         detail: "\(tracks.filter { $0.status == .done }.count)") { AllTracksView() }
             Divider().padding(.leading, 58)
-            ShortcutRow(symbol: "clock.arrow.circlepath", title: "Écoutés récemment", detail: nil) { RecentlyPlayedView() }
+            ShortcutRow(symbol: "history", title: "Écoutés récemment", detail: nil) { RecentlyPlayedView() }
             Divider().padding(.leading, 58)
         }
     }
@@ -130,7 +115,7 @@ struct LibraryView: View {
                         playActions(items, context: key)
                         Divider()
                         Button(role: .destructive) { collectionToDelete = c } label: {
-                            Label("Supprimer", systemImage: "trash")
+                            Label("Supprimer", lucide: "trash-2")
                         }
                     }
                 }
@@ -168,10 +153,20 @@ struct LibraryView: View {
                         playActions(items, context: key)
                         Divider()
                         Button(role: .destructive) { playlistToDelete = p } label: {
-                            Label("Supprimer", systemImage: "trash")
+                            Label("Supprimer", lucide: "trash-2")
                         }
                     }
                 }
+                // Last cell of the shelf: creates another playlist.
+                Button { newPlaylistName = ""; creatingPlaylist = true } label: {
+                    ShelfCell(title: "Nouvelle playlist", detail: " ", progress: nil, isPlaying: false) { side in
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(Theme.card)
+                            .overlay { LucideIcon("plus", size: side * 0.28).foregroundStyle(Theme.accent) }
+                    }
+                }
+                .buttonStyle(ShelfPressStyle())
+                .buttonHaptic(.light)
             }
             .padding(.horizontal)
         }
@@ -181,8 +176,8 @@ struct LibraryView: View {
     private func playActions(_ items: [Track], context: String) -> some View {
         let playable = items.filter { $0.status == .done }.compactMap(\.playable)
         if !playable.isEmpty {
-            Button { player.play(playable, shuffled: false, context: context) } label: { Label("Lire", systemImage: "play.fill") }
-            Button { player.play(playable, shuffled: true, context: context) } label: { Label("Lecture aléatoire", systemImage: "shuffle") }
+            Button { player.play(playable, shuffled: false, context: context) } label: { Label("Lire", lucide: "play-fill") }
+            Button { player.play(playable, shuffled: true, context: context) } label: { Label("Lecture aléatoire", lucide: "shuffle") }
         }
     }
 }
@@ -199,8 +194,7 @@ private struct ShortcutRow<Destination: View>: View {
     var body: some View {
         NavigationLink { destination() } label: {
             HStack(spacing: 14) {
-                Image(systemName: symbol)
-                    .font(.title3)
+                LucideIcon(symbol, size: 20)
                     .foregroundStyle(Theme.accent)
                     .frame(width: 28)
                 Text(title).font(.body).foregroundStyle(.primary)
@@ -208,8 +202,7 @@ private struct ShortcutRow<Destination: View>: View {
                 if let detail {
                     Text(detail).font(.body.monospacedDigit()).foregroundStyle(Theme.textSecondary)
                 }
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                LucideIcon("chevron-right", size: 14)
                     .foregroundStyle(.tertiary)
             }
             .frame(minHeight: 54)
@@ -257,9 +250,8 @@ private struct ShelfCell<Cover: View>: View {
 
             HStack(spacing: 5) {
                 if isPlaying {
-                    Image(systemName: "waveform")
-                        .font(.caption.weight(.semibold))
-                        .symbolEffect(.variableColor.iterative)
+                    LucideIcon("audio-lines", size: 13)
+                        .nowPlayingPulse()
                         .foregroundStyle(Theme.accent)
                 }
                 Text(title)
@@ -310,7 +302,7 @@ private struct EmptyShelfPrompt: View {
                 .foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: onTap) {
-                Label(action, systemImage: "plus")
+                Label(action, lucide: "plus", size: 17)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                     .padding(.horizontal, 16).padding(.vertical, 10)
@@ -376,7 +368,7 @@ struct EmptyLibrary: View {
             Text("Dans TikTok, ouvre une collection publique de tes favoris, touche **Partager → Copier le lien**, puis colle-le ici.")
                 .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
             Button(action: onAdd) {
-                Label("Ajouter une collection", systemImage: "plus").font(.headline).padding(.horizontal, 8)
+                Label("Ajouter une collection", lucide: "plus", size: 18).font(.headline).padding(.horizontal, 8)
             }
             .hapticButtonStyle(.borderedProminent)
             .controlSize(.large)
@@ -403,9 +395,9 @@ struct AddCollectionSheet: View {
         let t = link.trimmingCharacters(in: .whitespacesAndNewlines)
         guard t.contains("tiktok.com") else { return nil }
         if let c = LibraryManager.parseCollection(t) {
-            return ("rectangle.stack.fill", c.title.isEmpty ? "Collection" : c.title, "Collection de @\(c.owner)")
+            return ("layers", c.title.isEmpty ? "Collection" : c.title, "Collection de @\(c.owner)")
         }
-        if t.contains("/video/") { return ("play.rectangle.fill", "Vidéo TikTok", "Un seul son") }
+        if t.contains("/video/") { return ("square-play", "Vidéo TikTok", "Un seul son") }
         if t.contains("vm.tiktok") || t.contains("vt.tiktok") { return ("link", "Lien de partage TikTok", "Spooky va l'ouvrir") }
         return ("link", "Lien TikTok", t)
     }
@@ -470,7 +462,7 @@ struct AddCollectionSheet: View {
             .labelStyle(.titleAndIcon)
 
             HStack(spacing: 10) {
-                Image(systemName: "link").foregroundStyle(.secondary)
+                LucideIcon("link").foregroundStyle(.secondary)
                 TextField("ou colle le lien ici…", text: $link)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
@@ -480,7 +472,7 @@ struct AddCollectionSheet: View {
                     .onSubmit { Task { await add() } }
                 if !link.isEmpty {
                     Button { link = ""; phase = .idle } label: {
-                        Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                        LucideIcon("circle-x").foregroundStyle(.secondary)
                     }
                     .hapticButtonStyle(.plain)
                 }
@@ -491,8 +483,7 @@ struct AddCollectionSheet: View {
 
             if let d = detected {
                 HStack(spacing: 12) {
-                    Image(systemName: d.icon)
-                        .font(.title3).foregroundStyle(.white)
+                    LucideIcon(d.icon, size: 20).foregroundStyle(.white)
                         .frame(width: 46, height: 46)
                         .background(Theme.gradient, in: .rect(cornerRadius: 12))
                     VStack(alignment: .leading, spacing: 2) {
@@ -514,7 +505,7 @@ struct AddCollectionSheet: View {
 
             if case .failure(let msg) = phase {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    LucideIcon("triangle-alert").foregroundStyle(.orange)
                     Text(msg).font(.subheadline)
                     Spacer(minLength: 0)
                 }
@@ -528,7 +519,7 @@ struct AddCollectionSheet: View {
                 step(1, "Dans TikTok, va sur ton **Profil → Favoris → Collections**.")
                 step(2, "Ouvre la collection, touche **⋯ → Gérer** et mets-la en **Public**.")
                 step(3, "Touche **Partager → Copier le lien**, puis reviens ici et touche **Coller**.")
-                Label("Un lien de vidéo seule marche aussi.", systemImage: "lightbulb.fill")
+                Label("Un lien de vidéo seule marche aussi.", lucide: "lightbulb", size: 14)
                     .font(.caption).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -571,10 +562,9 @@ struct AddCollectionSheet: View {
 
     private func successView(_ n: Int, _ title: String) -> some View {
         VStack(spacing: 16) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 72))
+            LucideIcon("circle-check", size: 72)
                 .foregroundStyle(Theme.gradient)
-                .symbolEffect(.bounce, value: n)
+                .iconBounce(n)
             Text("\(sonsLabel(n)) trouvé\(n > 1 ? "s" : "") !").font(.title2.bold())
             Text("« \(title) » est ajoutée. Spooky télécharge les sons en arrière-plan.")
                 .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)

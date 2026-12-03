@@ -16,3 +16,6 @@ Release/
 .impeccable/
 
 .DS_Store
+
+# macOS app (its own repo: GhostuneApp/Ghostune-MacOS)
+Ghostune-MacOS/

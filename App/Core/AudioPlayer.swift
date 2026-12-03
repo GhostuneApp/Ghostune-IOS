@@ -350,7 +350,8 @@ final class AudioPlayer {
 
     private var playbackPosition: Double {
         guard isPlaying, let last = deck.node.lastRenderTime, let t = deck.node.playerTime(forNodeTime: last) else { return currentTime }
-        return min(seekOffset + Double(t.sampleTime) / t.sampleRate, duration)
+        // sampleTime is slightly negative for a moment after play(): never report (or save) a negative position.
+        return min(max(seekOffset + Double(t.sampleTime) / t.sampleRate, 0), duration)
     }
 
     private func startEngine() {
@@ -392,7 +393,7 @@ final class AudioPlayer {
 
         let sr = format.sampleRate
         duration = Double(f.length) / sr
-        let start = AVAudioFramePosition(min(seconds, duration) * sr)
+        let start = AVAudioFramePosition(min(max(seconds, 0), duration) * sr)
         let remaining = AVAudioFrameCount(max(f.length - start, 0))
         seekOffset = Double(start) / sr
         currentTime = seekOffset

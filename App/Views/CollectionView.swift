@@ -33,24 +33,24 @@ struct CollectionView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button { editing = true } label: { Label("Modifier (titre, pochette, ordre)", systemImage: "pencil") }
+                    Button { editing = true } label: { Label("Modifier (titre, pochette, ordre)", lucide: "pencil") }
                     if !collection.hiddenIDs.isEmpty {
                         Button {
                             Task { syncing = true; await library.restoreHidden(in: collection); syncing = false }
-                        } label: { Label("Remettre les sons retirés (\(collection.hiddenIDs.count))", systemImage: "arrow.uturn.backward") }
+                        } label: { Label("Remettre les sons retirés (\(collection.hiddenIDs.count))", lucide: "undo-2") }
                     }
                     Button {
                         Task { syncing = true; await library.sync(collection); syncing = false }
-                    } label: { Label("Synchroniser avec TikTok", systemImage: "arrow.triangle.2.circlepath") }
-                    Button { library.retryAllFailed() } label: { Label("Réessayer les échecs", systemImage: "arrow.clockwise") }
+                    } label: { Label("Synchroniser avec TikTok", lucide: "refresh-cw") }
+                    Button { library.retryAllFailed() } label: { Label("Réessayer les échecs", lucide: "rotate-cw") }
                     if let url = URL(string: collection.sourceURL) {
-                        Link(destination: url) { Label("Ouvrir dans TikTok", systemImage: "arrow.up.right.square") }
+                        Link(destination: url) { Label("Ouvrir dans TikTok", lucide: "square-arrow-out-up-right") }
                     }
                     if let last = collection.lastSync {
                         Text("Synchronisée \(last.formatted(.relative(presentation: .named)))")
                     }
                 } label: {
-                    if syncing { ProgressView() } else { Image(systemName: "ellipsis") }
+                    if syncing { ProgressView() } else { LucideIcon("ellipsis") }
                 }
             }
         }
@@ -62,7 +62,7 @@ struct AllTracksView: View {
     @Query(sort: \Track.addedAt, order: .reverse) private var tracks: [Track]
 
     var body: some View {
-        TrackList(title: "Tous les sons", subtitle: "Toute ta bibliothèque", tracks: tracks, symbol: "music.note.list", sortKey: "sort.all", playContext: ListRoute.all.contextKey)
+        TrackList(title: "Tous les sons", subtitle: "Toute ta bibliothèque", tracks: tracks, symbol: "list-music", sortKey: "sort.all", playContext: ListRoute.all.contextKey)
     }
 }
 
@@ -70,7 +70,7 @@ struct FavoritesView: View {
     @Query(filter: #Predicate<Track> { $0.isFavorite }, sort: \Track.favoritedAt, order: .reverse) private var tracks: [Track]
 
     var body: some View {
-        TrackList(title: "Titres likés", subtitle: "Tes coups de cœur", tracks: tracks, symbol: "heart.fill",
+        TrackList(title: "Titres likés", subtitle: "Tes coups de cœur", tracks: tracks, symbol: "heart-fill",
                   symbolColors: [Color(red: 1.0, green: 0.3, blue: 0.75), Theme.accent], sortKey: "sort.fav", playContext: ListRoute.favorites.contextKey)
     }
 }
@@ -79,7 +79,7 @@ struct RecentlyPlayedView: View {
     @Query(filter: #Predicate<Track> { $0.lastPlayedAt != nil }, sort: \Track.lastPlayedAt, order: .reverse) private var tracks: [Track]
 
     var body: some View {
-        TrackList(title: "Écoutés récemment", subtitle: nil, tracks: Array(tracks.prefix(50)), symbol: "clock.arrow.circlepath",
+        TrackList(title: "Écoutés récemment", subtitle: nil, tracks: Array(tracks.prefix(50)), symbol: "history",
                   symbolColors: [Color(red: 0.2, green: 0.55, blue: 1.0), Theme.accent], sortKey: "sort.recent", playContext: ListRoute.recent.contextKey)
     }
 }
@@ -115,9 +115,9 @@ struct PlaylistView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button { editing = true } label: { Label("Modifier (titre, pochette, ordre)", systemImage: "pencil") }
-                    Button(role: .destructive) { confirmDelete = true } label: { Label("Supprimer la playlist", systemImage: "trash") }
-                } label: { Image(systemName: "ellipsis") }
+                    Button { editing = true } label: { Label("Modifier (titre, pochette, ordre)", lucide: "pencil") }
+                    Button(role: .destructive) { confirmDelete = true } label: { Label("Supprimer la playlist", lucide: "trash-2") }
+                } label: { LucideIcon("ellipsis") }
             }
         }
         .confirmationDialog("Supprimer la playlist « \(playlist.name) » ? Les sons restent dans ta bibliothèque.", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -198,19 +198,19 @@ struct TrackList: View {
                     HStack(spacing: 4) {
                         if let onEdit {
                             Button(action: onEdit) {
-                                Image(systemName: "pencil").font(.title3).frame(width: 44, height: 44)
+                                LucideIcon("pencil", size: 20).frame(width: 44, height: 44)
                             }
                             .foregroundStyle(Theme.textSecondary)
                             .accessibilityLabel("Modifier")
                         }
                         Spacer()
                         Button { player.play(playable, shuffled: true, context: playContext) } label: {
-                            Image(systemName: "shuffle").font(.title2.weight(.semibold)).frame(width: 48, height: 48)
+                            LucideIcon("shuffle", size: 22).frame(width: 48, height: 48)
                         }
                         .foregroundStyle(Theme.accent)
                         .accessibilityLabel("Lecture aléatoire")
                         Button { player.play(playable, shuffled: false, context: playContext) } label: {
-                            Image(systemName: "play.fill").font(.title2.weight(.bold))
+                            LucideIcon("play-fill", size: 22)
                                 .foregroundStyle(Theme.accentInk)
                                 .offset(x: 2)
                                 .frame(width: 56, height: 56)
@@ -253,10 +253,9 @@ struct TrackList: View {
             }
         }
         .listStyle(.plain)
-        // Room under the last row so the mini player doesn't cover it.
-        .contentMargins(.bottom, player.current != nil ? 84 : 16, for: .scrollContent)
         .sensoryFeedback(.selection, trigger: sortRaw)
-        .searchable(text: $query, prompt: "Rechercher dans la liste")
+        // In the top drawer: on iOS 26 the default placement is a bottom bar, under the custom tab bar.
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Rechercher dans la liste")
         .scrollContentBackground(.hidden)
         .background {
             // Header tinted by the cover, fading into the night-violet ground (like Spotify).
@@ -274,7 +273,7 @@ struct TrackList: View {
                     Picker("Trier par", selection: $sortRaw) {
                         ForEach(TrackSort.allCases) { Text($0.label).tag($0.rawValue) }
                     }
-                } label: { Image(systemName: "arrow.up.arrow.down") }
+                } label: { LucideIcon("arrow-up-down") }
             }
             if onMove != nil && sort == .original {
                 ToolbarItem(placement: .topBarTrailing) { EditButton() }
@@ -339,10 +338,10 @@ struct ListRouteView: View {
         case .recent: RecentlyPlayedView()
         case .collection(let url):
             if let c = collections.first(where: { $0.sourceURL == url }) { CollectionView(collection: c) }
-            else { ContentUnavailableView("Collection introuvable", systemImage: "questionmark.folder").themedBackground() }
+            else { ContentUnavailableView { Label("Collection introuvable", lucide: "folder-search") }.themedBackground() }
         case .playlist(let t):
             if let p = playlists.first(where: { $0.createdAt.timeIntervalSinceReferenceDate == t }) { PlaylistView(playlist: p) }
-            else { ContentUnavailableView("Playlist introuvable", systemImage: "questionmark.folder").themedBackground() }
+            else { ContentUnavailableView { Label("Playlist introuvable", lucide: "folder-search") }.themedBackground() }
         }
     }
 }

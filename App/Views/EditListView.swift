@@ -27,8 +27,7 @@ struct EditListView: View {
                     VStack(spacing: 18) {
                         coverPreview
                             .overlay(alignment: .bottomTrailing) {
-                                Image(systemName: "camera.fill")
-                                    .font(.system(size: 15, weight: .bold))
+                                LucideIcon("camera", size: 15)
                                     .foregroundStyle(.white)
                                     .frame(width: 38, height: 38)
                                     .background(Theme.accent, in: .circle)
@@ -87,7 +86,7 @@ struct EditListView: View {
                             Button("Les plus écoutés d'abord") { sort { $0.playCount > $1.playCount } }
                             Button("Inverser l'ordre") { withAnimation { items.reverse() }; Haptics.play(.selection) }
                         } label: {
-                            Label("Trier", systemImage: "arrow.up.arrow.down").font(.caption.weight(.semibold))
+                            Label("Trier", lucide: "arrow-up-down", size: 13).font(.caption.weight(.semibold))
                         }
                     }
                 } footer: {
@@ -153,18 +152,18 @@ struct EditListView: View {
 
     @ViewBuilder
     private var coverMenu: some View {
-        Button { showPicker = true } label: { Label("Choisir une photo", systemImage: "photo.on.rectangle") }
+        Button { showPicker = true } label: { Label("Choisir une photo", lucide: "images") }
         if let first = items.first, let art = first.artworkURL, let img = UIImage(contentsOfFile: art.path) {
             Button {
                 pickedImage = img
                 cover = .set(img)
-            } label: { Label("Utiliser la pochette du 1er son", systemImage: "music.note") }
+            } label: { Label("Utiliser la pochette du 1er son", lucide: "music") }
         }
         if coverURL != nil || pickedImage != nil {
             Button(role: .destructive) {
                 pickedImage = nil
                 cover = .remove
-            } label: { Label("Revenir à la mosaïque", systemImage: "square.grid.2x2") }
+            } label: { Label("Revenir à la mosaïque", lucide: "layout-grid") }
         }
     }
 

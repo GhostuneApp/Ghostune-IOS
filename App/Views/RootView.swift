@@ -16,18 +16,20 @@ struct RootView: View {
     @AppStorage(OnboardingView.doneKey) private var onboardingDone = false
 
     var body: some View {
+        // System TabView (keeps each tab's navigation and scroll) with its bar hidden: the custom,
+        // Spotify-like bar is drawn at the bottom of each tab instead.
         TabView(selection: $tab) {
-            Tab("Accueil", systemImage: "house.fill", value: .home) {
+            Tab("Accueil", systemImage: "house", value: .home) {
                 NavigationStack(path: $homePath) { HomeView(tab: $tab).listRoutes() }
-                    .miniPlayerInset { showNowPlaying = true }
+                    .bottomChrome(tab: $tab, onOpen: openPlayer, onReselect: popToRoot)
             }
             Tab("Recherche", systemImage: "magnifyingglass", value: .search) {
                 NavigationStack(path: $searchPath) { SearchView().listRoutes() }
-                    .miniPlayerInset { showNowPlaying = true }
+                    .bottomChrome(tab: $tab, onOpen: openPlayer, onReselect: popToRoot)
             }
-            Tab("Bibliothèque", systemImage: "books.vertical.fill", value: .library) {
+            Tab("Bibliothèque", systemImage: "books.vertical", value: .library) {
                 NavigationStack(path: $libraryPath) { LibraryView().listRoutes() }
-                    .miniPlayerInset { showNowPlaying = true }
+                    .bottomChrome(tab: $tab, onOpen: openPlayer, onReselect: popToRoot)
             }
         }
         .sensoryFeedback(.selection, trigger: tab)
@@ -84,6 +86,17 @@ struct RootView: View {
 }
 
 extension RootView {
+    fileprivate func openPlayer() { showNowPlaying = true }
+
+    /// Tapping the selected tab again goes back to its root page.
+    fileprivate func popToRoot(_ value: AppTab) {
+        switch value {
+        case .home: homePath = []
+        case .search: searchPath = []
+        case .library: libraryPath = []
+        }
+    }
+
     /// Imports the links shared from TikTok through the share sheet (see SharedInbox).
     fileprivate func importShared() {
         // During the onboarding, it receives the shared link itself (and shows the import).
@@ -99,24 +112,99 @@ extension RootView {
     }
 }
 
-private struct MiniPlayerInset: ViewModifier {
+/// Mini player + custom tab bar, on a fade to the background (content scrolls under it, like Spotify).
+private struct BottomChrome: View {
     @Environment(AudioPlayer.self) private var player
+    @Binding var tab: AppTab
     let onOpen: () -> Void
+    let onReselect: (AppTab) -> Void
 
-    func body(content: Content) -> some View {
-        content.safeAreaInset(edge: .bottom, spacing: 0) {
+    private static let items: [(AppTab, String, String, String)] = [
+        (.home, "Accueil", "house", "house-fill"),
+        (.search, "Recherche", "search", "search-bold"),
+        (.library, "Bibliothèque", "library-big", "library-big-bold"),
+    ]
+
+    var body: some View {
+        VStack(spacing: 0) {
             if player.current != nil {
                 MiniPlayer(onOpen: onOpen)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
+            // Grouped in the middle (not spread edge to edge): the three tabs stay within thumb reach.
+            HStack(spacing: 28) {
+                ForEach(Self.items, id: \.0) { value, title, icon, iconSelected in
+                    let selected = tab == value
+                    Button {
+                        if selected { onReselect(value) } else { tab = value }
+                    } label: {
+                        VStack(spacing: 4) {
+                            LucideIcon(selected ? iconSelected : icon, size: 22)
+                                .frame(height: 26)
+                            Text(title)
+                                .font(.system(size: 10, weight: .medium))
+                        }
+                        .foregroundStyle(selected ? Color.white : Theme.textSecondary)
+                        .frame(width: 84)
+                        .padding(.top, 8)
+                        .padding(.bottom, 2)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(TabButtonStyle())
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+        }
+        .background(alignment: .bottom) {
+            // Spotify fade: opaque under the icons, fading out above the chrome (rows scroll under it).
+            LinearGradient(stops: [
+                .init(color: Theme.background.opacity(0), location: 0),
+                .init(color: Theme.background.opacity(0.9), location: 0.3),
+                .init(color: Theme.background, location: 0.55),
+            ], startPoint: .top, endPoint: .bottom)
+            .padding(.top, -40)
+            .ignoresSafeArea(edges: .bottom)
+            .allowsHitTesting(false)
         }
         .animation(.spring(duration: 0.35), value: player.current?.id)
     }
 }
 
+/// Slight shrink on press, no highlight (like Spotify's tab icons).
+private struct TabButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.9 : 1)
+            .animation(.spring(duration: 0.2), value: configuration.isPressed)
+    }
+}
+
 extension View {
-    func miniPlayerInset(onOpen: @escaping () -> Void) -> some View {
-        modifier(MiniPlayerInset(onOpen: onOpen))
+    /// Custom tab bar + mini player under a tab's content; hides the system tab bar.
+    fileprivate func bottomChrome(tab: Binding<AppTab>, onOpen: @escaping () -> Void, onReselect: @escaping (AppTab) -> Void) -> some View {
+        modifier(BottomChromeModifier(tab: tab, onOpen: onOpen, onReselect: onReselect))
+    }
+}
+
+/// Lays the chrome over the bottom of the tab and gives every scroll view inside (pushed pages
+/// included) a bottom margin of its height. A `safeAreaInset` on the NavigationStack doesn't reach
+/// the scroll views: short pages couldn't scroll their last items out from under the mini player.
+private struct BottomChromeModifier: ViewModifier {
+    @Binding var tab: AppTab
+    let onOpen: () -> Void
+    let onReselect: (AppTab) -> Void
+    @State private var chromeHeight: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .toolbarVisibility(.hidden, for: .tabBar)
+            .contentMargins(.bottom, chromeHeight + 12, for: .scrollContent)
+            .overlay(alignment: .bottom) {
+                BottomChrome(tab: $tab, onOpen: onOpen, onReselect: onReselect)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { chromeHeight = $0 }
+                    // Stays behind the keyboard instead of riding up on top of it.
+                    .ignoresSafeArea(.keyboard, edges: .bottom)
+            }
     }
 }
 
