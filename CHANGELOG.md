@@ -2,6 +2,11 @@
 
 All notable changes to Ghostune are listed here.
 
+## 1.2 (build 4) — 2026-12-03
+
+- Ghostune now tells you when a new version is ready: a popup at launch (once per version) with what's new, and a banner on Home until you update.
+- The **Mettre à jour** button opens AltStore or SideStore, or the GitHub release if neither is installed.
+
 ## 1.1 (build 2) — 2026-12-03
 
 - New icon set: the whole app now uses Lucide icons.
