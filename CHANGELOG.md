@@ -2,6 +2,13 @@
 
 All notable changes to Ghostune are listed here.
 
+## 1.1 (build 2) — 2026-12-03
+
+- New icon set: the whole app now uses Lucide icons.
+- The tab bar hides while the keyboard is open instead of riding up on top of it.
+- Search results no longer show a black background behind rows.
+- Fixed a playback position that could briefly go negative right after pressing play.
+
 ## 1.0 (build 1) — 2026-12-02
 
 First public release.

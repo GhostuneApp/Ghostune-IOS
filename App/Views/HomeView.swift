@@ -22,27 +22,14 @@ enum HomeSection: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .shortcuts: "square.grid.2x2.fill"
-        case .recent: "clock.arrow.circlepath"
-        case .favorites: "heart.fill"
+        case .shortcuts: "layout-grid"
+        case .recent: "history"
+        case .favorites: "heart-fill"
         case .collections: "link"
-        case .playlists: "music.note.list"
-        case .mostPlayed: "flame.fill"
-        case .artists: "person.2.fill"
+        case .playlists: "list-music"
+        case .mostPlayed: "flame"
+        case .artists: "users"
         case .recentlyAdded: "sparkles"
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .shortcuts: Theme.accent
-        case .recent: .blue
-        case .favorites: .pink
-        case .collections: .indigo
-        case .playlists: .purple
-        case .mostPlayed: .orange
-        case .artists: .teal
-        case .recentlyAdded: .green
         }
     }
 
@@ -528,10 +515,9 @@ struct CustomizeHomeView: View {
                 Section {
                     ForEach(Array(items.enumerated()), id: \.element.section) { i, item in
                         HStack(spacing: 14) {
-                            LucideIcon(item.section.icon, size: 15)
-                                .foregroundStyle(.white)
-                                .frame(width: 32, height: 32)
-                                .background(item.section.color.gradient, in: .rect(cornerRadius: 8))
+                            LucideIcon(item.section.icon, size: 20)
+                                .foregroundStyle(Theme.textSecondary)
+                                .frame(width: 26)
                             Text(item.section.title)
                                 .foregroundStyle(item.visible ? .primary : .secondary)
                             Spacer()
@@ -550,7 +536,7 @@ struct CustomizeHomeView: View {
                 } footer: {
                     Text("Active ce que tu veux voir et fais glisser ≡ pour changer l'ordre.")
                 }
-                .listRowBackground(Theme.row)
+                .listRowBackground(Theme.card)
 
                 Section {
                     Button("Rétablir l'accueil par défaut") {
@@ -558,7 +544,7 @@ struct CustomizeHomeView: View {
                         save()
                     }
                 }
-                .listRowBackground(Theme.row)
+                .listRowBackground(Theme.card)
             }
             .environment(\.editMode, .constant(.active))
             .sensoryFeedback(.selection, trigger: items.map(\.visible))

@@ -56,6 +56,8 @@ enum Theme {
     static let row = Color(red: 0.133, green: 0.118, blue: 0.173)          // #221E2C
     /// Text on the violet ground, a step down from white.
     static let textSecondary = Color(red: 0.647, green: 0.624, blue: 0.706) // #A59FB4
+    /// Destructive actions (delete, revert): soft coral, not system red.
+    static let danger = Color(red: 1.0, green: 0.478, blue: 0.522)           // #FF7A85
 }
 
 extension View {

@@ -22,6 +22,15 @@
       ],
       "versions": [
         {
+          "version": "1.1",
+          "buildVersion": "2",
+          "date": "2026-12-03",
+          "localizedDescription": "Nouvelles icônes dans toute l'app, la barre du bas se cache quand le clavier est ouvert, fond corrigé dans la recherche, et correctif de la position de lecture.",
+          "downloadURL": "https://github.com/GhostuneApp/Ghostune-IOS/releases/download/v1.1/Ghostune.ipa",
+          "size": 27009545,
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0",
           "buildVersion": "1",
           "date": "2026-12-02",

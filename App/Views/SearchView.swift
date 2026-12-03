@@ -25,6 +25,7 @@ struct SearchView: View {
     }
 
     var body: some View {
+        // Rows get a clear background per section: plain list rows default to pure black.
         List {
             if query.isEmpty {
                 Section("Artistes") {
@@ -40,6 +41,7 @@ struct SearchView: View {
                         }
                     }
                 }
+                .listRowBackground(Color.clear)
             } else {
                 let cols = collections.filter { $0.title.localizedCaseInsensitiveContains(query) || $0.owner.localizedCaseInsensitiveContains(query) }
                 let pls = playlists.filter { $0.name.localizedCaseInsensitiveContains(query) }
@@ -48,6 +50,7 @@ struct SearchView: View {
                         ForEach(cols) { c in NavigationLink(c.title) { CollectionView(collection: c) } }
                         ForEach(pls) { p in NavigationLink(p.name) { PlaylistView(playlist: p) } }
                     }
+                    .listRowBackground(Color.clear)
                 }
                 Section("Sons") {
                     let playable = matches.compactMap(\.playable)
@@ -61,6 +64,7 @@ struct SearchView: View {
                             .trackActions(t)
                     }
                 }
+                .listRowBackground(Color.clear)
             }
         }
         .listStyle(.plain)

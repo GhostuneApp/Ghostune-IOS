@@ -194,16 +194,24 @@ private struct BottomChromeModifier: ViewModifier {
     let onOpen: () -> Void
     let onReselect: (AppTab) -> Void
     @State private var chromeHeight: CGFloat = 0
+    @State private var keyboardShown = false
 
     func body(content: Content) -> some View {
         content
             .toolbarVisibility(.hidden, for: .tabBar)
             .contentMargins(.bottom, chromeHeight + 12, for: .scrollContent)
             .overlay(alignment: .bottom) {
-                BottomChrome(tab: $tab, onOpen: onOpen, onReselect: onReselect)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { chromeHeight = $0 }
-                    // Stays behind the keyboard instead of riding up on top of it.
-                    .ignoresSafeArea(.keyboard, edges: .bottom)
+                // Hidden while typing (like Spotify) rather than riding up on top of the keyboard.
+                if !keyboardShown {
+                    BottomChrome(tab: $tab, onOpen: onOpen, onReselect: onReselect)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { chromeHeight = $0 }
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+                keyboardShown = true
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                keyboardShown = false
             }
     }
 }
