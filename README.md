@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/iOS-18%2B-B38BFF?style=flat-square" alt="iOS 18+">
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20SwiftData-7373FA?style=flat-square" alt="SwiftUI and SwiftData">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/GhostuneApp/Ghostune-IOS?style=flat-square&color=7373FA" alt="License"></a>
+  <a href="https://ko-fi.com/ghostune"><img src="https://img.shields.io/badge/Ko--fi-support-B38BFF?style=flat-square&logo=ko-fi&logoColor=white" alt="Support Ghostune on Ko-fi"></a>
 </p>
 
 ## Overview
@@ -120,6 +121,12 @@ It is most likely private. Make it public in TikTok, then try again. If every do
 
 **Where are my sounds stored?**
 In the app's own storage on your iPhone, nowhere else. **Settings** shows how much space sounds and videos use, and lets you clear the videos.
+
+## Support Ghostune
+
+Ghostune is free, open source and has no ads or tracking. If it found a home on your iPhone, you can support its development on Ko-fi: it helps pay for the Apple developer fee and keeps new features coming.
+
+<p align="center"><a href="https://ko-fi.com/ghostune"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Ghostune on Ko-fi"></a></p>
 
 ## Contributing
 
